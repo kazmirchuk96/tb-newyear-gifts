@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<title>Новорічні подарунки</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  /* Святкова палітра: ялинка, сніг, червоні кульки, золото */
+  :root {
+    --pine: #0e3b2c; --pine2: #082419; --bg: #fffaf1; --bg2: transparent; --text: #2b1d14; --hint: #8a7a6a;
+    --accent: #c8202f; --accent2: #e2483c; --accent-text: #ffffff; --gold: #f2c14e; --snow: #ffffff;
+    --danger: #c8202f; --line: rgba(80,50,20,.10); --radius: 16px; --on-pine: rgba(255,255,255,.82);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; color: var(--text); min-height: 100%;
+    font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { background: var(--pine); }
+  /* сніг */
+  #snow { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+  .flake { position: absolute; top: -20px; width: var(--s); height: var(--s); border-radius: 50%; background: var(--snow);
+    animation: fall linear infinite; }
+  @keyframes fall { 0% { transform: translate3d(0,-20px,0) rotate(0deg); } 100% { transform: translate3d(var(--drift),110vh,0) rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .flake { display: none; } }
+  .screen, .center { position: relative; z-index: 2; }
+  /* гірлянда під шапкою */
+  .garland { height: 14px; margin: 0 8px 6px; background:
+      radial-gradient(circle at 10px 4px, #f2c14e 0 4px, transparent 5px) 0 0/80px 14px,
+      radial-gradient(circle at 30px 9px, #e2483c 0 4px, transparent 5px) 0 0/80px 14px,
+      radial-gradient(circle at 50px 4px, #6fd3ff 0 4px, transparent 5px) 0 0/80px 14px,
+      radial-gradient(circle at 70px 9px, #7be07b 0 4px, transparent 5px) 0 0/80px 14px;
+    animation: twinkle 1.2s steps(2) infinite; }
+  @keyframes twinkle { 50% { opacity: .55; } }
+  button { font: inherit; color: inherit; }
+  .hidden { display: none !important; }
+  .screen { min-height: 100vh; padding: 0 0 96px; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--pine);
+    padding: 14px 16px 12px; display: flex; align-items: center; gap: 10px; color: #fff; }
+  header h1 { font-size: 22px; line-height: 1.2; margin: 0; font-weight: 700; flex: 1; color: #fff; }
+  .back { border: 0; background: rgba(255,255,255,.12); color: #fff; border-radius: 50%;
+    width: 38px; height: 38px; font-size: 22px; line-height: 1; cursor: pointer; flex: none; }
+  .lead { padding: 0 16px 12px; color: var(--on-pine); }
+  .section { background: var(--bg); border-radius: var(--radius); margin: 0 12px 12px; overflow: hidden;
+    border-top: 3px solid var(--accent); }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px; border-bottom: 1px solid var(--line); cursor: pointer; }
+  .row:last-child { border-bottom: 0; }
+  .thumb { width: 56px; height: 56px; border-radius: 12px; background: #fff center/cover no-repeat; border: 1px solid var(--line); flex: none;
+    display: flex; align-items: center; justify-content: center; font-size: 26px; }
+  .row .body { flex: 1; min-width: 0; }
+  .row .label { font-size: 13px; color: var(--hint); }
+  .row .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .row .title.empty { color: var(--accent); }
+  .row .chev { color: var(--accent); font-size: 22px; }
+  .remove { border: 0; background: none; color: var(--danger); font-size: 22px; padding: 4px 8px; cursor: pointer; }
+  .add { display: block; width: calc(100% - 24px); margin: 0 12px 12px; padding: 14px; border: 0;
+    border-radius: var(--radius); background: rgba(255,255,255,.12); color: #fff; font-weight: 600; cursor: pointer; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding: 0 12px; }
+  .tile { background: var(--bg); border-radius: var(--radius); overflow: hidden; cursor: pointer; position: relative;
+    border: 3px solid transparent; text-align: left; padding: 0; }
+  .tile.sel { border-color: var(--gold); }
+  .tile .img { aspect-ratio: 1 / 1; background: #fff center/contain no-repeat; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+  .tile .t { padding: 8px 10px 10px; font-size: 14px; font-weight: 600; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .tile .badge { position: absolute; top: 8px; right: 8px; background: var(--gold); color: #3a2a00; border-radius: 12px; padding: 2px 8px; font-size: 12px; font-weight: 600; }
+  .detail-img { width: 100%; height: 42vh; max-height: 360px; background: #fff center/contain no-repeat; display: flex; align-items: center; justify-content: center; font-size: 96px; }
+  .ph { background: #f4e7cf !important; }
+  .ph.money { background: #dcebe0 !important; }
+  .detail h2 { font-size: 20px; font-weight: 700; margin: 14px 16px 8px; }
+  .detail .desc { margin: 0 16px; white-space: pre-wrap; color: var(--text); }
+  .field { padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  .field:last-child { border-bottom: 0; }
+  .field label { display: block; font-size: 13px; color: var(--hint); margin-bottom: 4px; }
+  .field input { width: 100%; border: 0; outline: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; padding: 4px 0; }
+  .field.err label { color: var(--danger); }
+  .field .note { font-size: 12px; color: var(--hint); margin-top: 4px; }
+  .summary { padding: 12px; }
+  .summary div { padding: 3px 0; }
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+    background: var(--pine); z-index: 10; }
+  .btn { width: 100%; border: 0; border-radius: 12px; padding: 15px; font-weight: 600; font-size: 16px;
+    background: var(--accent); color: var(--accent-text); cursor: pointer; }
+  .btn:disabled { background: #4d6158; color: rgba(255,255,255,.7); }
+  .error { margin: 0 12px 12px; padding: 12px; border-radius: 12px; background: #fff0ee; color: var(--danger); font-weight: 600; }
+  .center { min-height: 80vh; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px; gap: 12px; }
+  .center .big { font-size: 56px; }
+  .center h2 { font-weight: 700; font-size: 22px; }
+  .center .sub { color: var(--on-pine); }
+  .spinner { width: 40px; height: 40px; border: 3px solid rgba(255,255,255,.2); border-top-color: var(--gold); border-radius: 50%; animation: spin 1s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .empty-cat { padding: 24px 16px; color: var(--on-pine); text-align: center; }
+</style>
+</head>
+<body>
+<div id="snow"></div>
+
+<div id="loading" class="center"><div class="spinner"></div><div class="sub">Завантаження…</div></div>
+<div id="fatal" class="center hidden"><div id="fatalText"></div></div>
+
+<!-- 1. Хто отримує подарунки -->
+<div id="home" class="screen hidden">
+  <header><h1>Новорічні подарунки</h1></header>
+  <div class="garland"></div>
+  <div class="lead" id="homeLead"></div>
+  <div class="section" id="recipients"></div>
+  <button class="add" id="addKid">+ Додати дитину</button>
+  <div class="bar"><button class="btn" id="toForm">Далі</button></div>
+</div>
+
+<!-- 2. Каталог -->
+<div id="catalog" class="screen hidden">
+  <header><button class="back" data-back>‹</button><h1 id="catTitle"></h1></header>
+  <div class="lead">Натисніть на подарунок, щоб побачити опис.</div>
+  <div class="grid" id="grid"></div>
+</div>
+
+<!-- 3. Опис подарунка -->
+<div id="detail" class="screen detail hidden">
+  <header><button class="back" data-back>‹</button><h1 id="detailFor"></h1></header>
+  <div class="section" style="margin:0 12px 12px">
+    <div class="detail-img" id="detailImg"></div>
+    <h2 id="detailTitle"></h2>
+    <div class="desc" id="detailDesc"></div>
+    <div style="height:16px"></div>
+  </div>
+  <div class="bar"><button class="btn" id="pickBtn">Обрати цей подарунок</button></div>
+</div>
+
+<!-- 4. Дані для доставки -->
+<div id="form" class="screen hidden">
+  <header><button class="back" data-back>‹</button><h1>Ваші дані</h1></header>
+  <div id="formError" class="error hidden"></div>
+  <div class="section">
+    <div class="field" id="f-name"><label>Ім'я та прізвище</label><input id="name" autocomplete="name" placeholder="Олена Коваленко"></div>
+  </div>
+  <div class="section" id="deliveryBox">
+    <div class="field" id="f-phone"><label>Телефон отримувача</label><input id="phone" type="tel" autocomplete="tel" placeholder="067 123 45 67"></div>
+    <div class="field" id="f-address"><label>Нова пошта: місто і відділення або поштомат</label><input id="address" placeholder="Київ, відділення №25"></div>
+  </div>
+  <div class="section" id="cardBox">
+    <div class="field" id="f-card"><label>Номер картки для грошового подарунка</label>
+      <input id="card" inputmode="numeric" autocomplete="cc-number" placeholder="0000 0000 0000 0000">
+      <div class="note" id="cardNote"></div></div>
+  </div>
+  <div class="lead" style="padding-top:4px">Ваш вибір</div>
+  <div class="section summary" id="formSummary"></div>
+  <div class="bar"><button class="btn" id="submit">Підтвердити заявку</button></div>
+</div>
+
+<!-- 5. Готово -->
+<div id="done" class="center hidden">
+  <div class="big">🎁</div>
+  <h2 style="margin:0">Заявку прийнято</h2>
+  <div class="sub">Підтвердження надіслали в чат з ботом. Щоб змінити вибір, відкрийте це вікно ще раз.</div>
+  <div class="sub">З прийдешніми святами!</div>
+  <button class="btn" id="closeBtn" style="max-width:320px;margin-top:12px">Закрити</button>
+</div>
+
+<script>
+(function () {
+  // Сервер: Apps Script, прив'язаний до таблиці «Новорічні подарунки 2027 | Traffic Bureau»
+  var API = 'https://script.google.com/macros/s/AKfycbwI9TJHRHGbQDSnv65aUgy3SWbDj7wWlWcIoVrUTamdahshocE-kBNv7UTjs4sJ9Z-xcg/exec?api=1';
+  var TG = window.Telegram && window.Telegram.WebApp;
+
+  /** POST text/plain (без preflight); відповідь — JSON. */
+  function api(action, payload) {
+    return fetch(API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, initData: S.initData, payload: payload || null }) })
+      .then(function (res) { if (!res.ok) throw new Error('HTTP ' + res.status); return res.json(); });
+  }
+  var S = { initData: '', data: null, self: null, kids: [], target: null, view: null, stack: [] };
+  var $ = function (id) { return document.getElementById(id); };
+
+  function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function gift(id) {
+    var all = S.data.gifts.adult.concat(S.data.gifts.kid);
+    for (var i = 0; i < all.length; i++) if (all[i].id === id) return all[i];
+    return null;
+  }
+  function setImg(node, g, big) {
+    node.textContent = '';
+    var has = !!(g && g.image);
+    node.classList.toggle('ph', !has);
+    node.classList.toggle('money', !has && !!(g && g.money));
+    if (has) node.style.backgroundImage = 'url("' + g.image.replace(/"/g, '%22') + '")';
+    else { node.style.backgroundImage = ''; node.textContent = g && g.money ? '💳' : '🎁'; }
+  }
+  function haptic(kind) { try { TG && TG.HapticFeedback && TG.HapticFeedback.selectionChanged(); } catch (e) {} }
+
+  /* ---------- навігація ---------- */
+  var SCREENS = ['loading', 'fatal', 'home', 'catalog', 'detail', 'form', 'done'];
+  function show(name, push) {
+    if (push && S.view) S.stack.push(S.view);
+    S.view = name;
+    SCREENS.forEach(function (s) { $(s).classList.toggle('hidden', s !== name); });
+    window.scrollTo(0, 0);
+    try { if (TG && TG.BackButton) { if (S.stack.length) TG.BackButton.show(); else TG.BackButton.hide(); } } catch (e) {}
+  }
+  function back() {
+    var prev = S.stack.pop();
+    if (!prev) return;
+    if (prev === 'home') renderHome();
+    if (prev === 'catalog') renderCatalog();
+    show(prev, false);
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-back]'), function (b) { b.onclick = back; });
+  try { TG && TG.BackButton && TG.BackButton.onClick(back); } catch (e) {}
+
+  function fatal(text) { $('fatalText').textContent = text; show('fatal'); }
+
+  /* ---------- 1. Хто отримує ---------- */
+  function recipientRow(label, giftId, onOpen, onRemove) {
+    var row = el('div', 'row');
+    var g = giftId ? gift(giftId) : null;
+    var th = el('div', 'thumb'); setImg(th, g || { image: '' }); if (!g) th.textContent = label.indexOf('Дит') === 0 ? '🧸' : '🎁';
+    var body = el('div', 'body');
+    body.appendChild(el('div', 'label', label));
+    body.appendChild(el('div', 'title' + (g ? '' : ' empty'), g ? g.title : 'Обрати подарунок'));
+    row.appendChild(th); row.appendChild(body);
+    if (onRemove) {
+      var rm = el('button', 'remove', '×'); rm.title = 'Прибрати';
+      rm.onclick = function (ev) { ev.stopPropagation(); onRemove(); };
+      row.appendChild(rm);
+    } else row.appendChild(el('div', 'chev', '›'));
+    row.onclick = onOpen;
+    return row;
+  }
+
+  function renderHome() {
+    var d = S.data;
+    $('homeLead').textContent = 'Один подарунок для себе і по одному для кожної дитини.' +
+      (d.deadline ? ' Обрати до ' + d.deadline + '.' : '');
+    var box = $('recipients'); box.textContent = '';
+    box.appendChild(recipientRow('Для себе', S.self, function () { openCatalog('self'); }));
+    S.kids.forEach(function (id, i) {
+      box.appendChild(recipientRow('Дитина ' + (i + 1), id, function () { openCatalog(i); },
+        function () { S.kids.splice(i, 1); renderHome(); }));
+    });
+    var canAdd = d.gifts.kid.length && S.kids.length < d.maxKids;
+    $('addKid').classList.toggle('hidden', !canAdd);
+    var ready = S.self && S.kids.every(function (x) { return !!x; });
+    $('toForm').disabled = !ready;
+    $('toForm').textContent = !S.self ? 'Оберіть подарунок для себе' : !ready ? 'Оберіть подарунки для всіх дітей' : 'Далі';
+  }
+  $('addKid').onclick = function () { S.kids.push(null); renderHome(); openCatalog(S.kids.length - 1); };
+
+  /* ---------- 2. Каталог ---------- */
+  function targetLabel(t) { return t === 'self' ? 'Для себе' : 'Для дитини ' + (t + 1); }
+  function targetGift(t) { return t === 'self' ? S.self : S.kids[t]; }
+  function openCatalog(t) { S.target = t; renderCatalog(); show('catalog', true); }
+  function renderCatalog() {
+    var t = S.target, list = t === 'self' ? S.data.gifts.adult : S.data.gifts.kid;
+    $('catTitle').textContent = targetLabel(t);
+    var grid = $('grid'); grid.textContent = '';
+    if (!list.length) { grid.appendChild(el('div', 'empty-cat', 'Каталог поки порожній')); return; }
+    list.forEach(function (g) {
+      var tile = el('button', 'tile' + (targetGift(t) === g.id ? ' sel' : ''));
+      var img = el('div', 'img'); setImg(img, g);
+      tile.appendChild(img);
+      tile.appendChild(el('div', 't', g.title));
+      if (targetGift(t) === g.id) tile.appendChild(el('div', 'badge', '✓ Обрано'));
+      tile.onclick = function () { openDetail(g); };
+      grid.appendChild(tile);
+    });
+  }
+
+  /* ---------- 3. Опис ---------- */
+  var current = null;
+  function openDetail(g) {
+    current = g;
+    $('detailFor').textContent = targetLabel(S.target);
+    setImg($('detailImg'), g, true);
+    $('detailTitle').textContent = g.title;
+    $('detailDesc').textContent = g.description || '';
+    var chosen = targetGift(S.target) === g.id;
+    $('pickBtn').textContent = chosen ? '✓ Обрано' : 'Обрати цей подарунок';
+    show('detail', true);
+  }
+  $('pickBtn').onclick = function () {
+    if (S.target === 'self') S.self = current.id; else S.kids[S.target] = current.id;
+    haptic();
+    S.stack = []; renderHome(); show('home');
+  };
+
+  /* ---------- 4. Дані ---------- */
+  function chosen() { return [S.self].concat(S.kids).filter(Boolean).map(gift).filter(Boolean); }
+  $('toForm').onclick = function () {
+    var gs = chosen();
+    var needDelivery = gs.some(function (g) { return !g.money; });
+    var needCard = gs.some(function (g) { return g.money; });
+    $('deliveryBox').classList.toggle('hidden', !needDelivery);
+    $('cardBox').classList.toggle('hidden', !needCard);
+    var mask = S.data.order && S.data.order.cardMask;
+    $('cardNote').textContent = mask ? 'Збережено картку ' + mask + '. Залиште поле порожнім, щоб не змінювати.' : '';
+    var sum = $('formSummary'); sum.textContent = '';
+    sum.appendChild(el('div', '', 'Для себе: ' + gift(S.self).title));
+    S.kids.forEach(function (id, i) { sum.appendChild(el('div', '', 'Дитина ' + (i + 1) + ': ' + gift(id).title)); });
+    $('formError').classList.add('hidden');
+    ['name', 'phone', 'address', 'card'].forEach(function (f) { $('f-' + f).classList.remove('err'); });
+    show('form', true);
+  };
+
+  $('card').addEventListener('input', function () {
+    var d = this.value.replace(/\D/g, '').slice(0, 19);
+    this.value = d.replace(/(\d{4})(?=\d)/g, '$1 ');
+  });
+
+  $('submit').onclick = function () {
+    var btn = this;
+    var payload = { name: $('name').value, self: S.self, kids: S.kids, phone: $('phone').value, address: $('address').value, card: $('card').value };
+    btn.disabled = true; btn.textContent = 'Зберігаємо…';
+    $('formError').classList.add('hidden');
+    api('submit', payload)
+      .then(function (r) {
+        btn.disabled = false; btn.textContent = 'Підтвердити заявку';
+        if (r && r.ok) {
+          try { TG && TG.HapticFeedback && TG.HapticFeedback.notificationOccurred('success'); } catch (e) {}
+          S.stack = []; show('done'); return;
+        }
+        $('formError').textContent = (r && r.error) || 'Не вдалося зберегти. Спробуйте ще раз.';
+        $('formError').classList.remove('hidden');
+        ['name', 'phone', 'address', 'card'].forEach(function (f) { $('f-' + f).classList.toggle('err', r && r.field === f); });
+        window.scrollTo(0, 0);
+      }, function () {
+        btn.disabled = false; btn.textContent = 'Підтвердити заявку';
+        $('formError').textContent = 'Немає зв\'язку із сервером. Спробуйте ще раз.';
+        $('formError').classList.remove('hidden');
+      });
+  };
+
+  $('closeBtn').onclick = function () {
+    try { if (TG && TG.close) { TG.close(); } } catch (e) {}
+    $('closeBtn').textContent = 'Можна закрити це вікно';
+  };
+
+  /* ---------- старт ---------- */
+  function load() {
+    api('load')
+      .then(function (r) {
+        if (!r || r.error) { fatal((r && r.error) || 'Щось пішло не так. Спробуйте ще раз.'); return; }
+        S.data = r;
+        var o = r.order;
+        if (o) {
+          S.self = gift(o.self) ? o.self : null;
+          S.kids = (o.kids || []).map(function (id) { return gift(id) ? id : null; });
+          $('name').value = o.name || ''; $('phone').value = o.phone || ''; $('address').value = o.address || '';
+        } else $('name').value = r.defaultName || '';
+        if (!r.gifts.adult.length) { fatal('Каталог поки порожній. Спробуйте трохи пізніше.'); return; }
+        renderHome(); show('home');
+      }, function () { fatal('Немає зв\'язку із сервером. Закрийте вікно і відкрийте знову.'); });
+  }
+
+  try { TG && TG.ready(); TG && TG.expand(); TG && TG.setHeaderColor('#0e3b2c'); TG && TG.setBackgroundColor('#0e3b2c'); } catch (e) {}
+
+  (function snow() {
+    var box = $('snow');
+    for (var i = 0; i < 40; i++) {
+      var f = el('span', 'flake');
+      f.style.left = (Math.random() * 100) + 'vw';
+      f.style.setProperty('--s', (2 + Math.random() * 4).toFixed(1) + 'px');
+      f.style.opacity = (.3 + Math.random() * .5).toFixed(2);
+      f.style.animationDuration = (9 + Math.random() * 12) + 's';
+      f.style.animationDelay = (-Math.random() * 20) + 's';
+      f.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
+      box.appendChild(f);
+    }
+  })();
+  // initData від Telegram: з SDK, а якщо його немає — з адреси (сервер сам розбере hash)
+  S.initData = (TG && TG.initData) || (location.hash.indexOf('tgWebAppData') !== -1 ? location.hash : '');
+  if (!S.initData) fatal('Відкрийте це вікно кнопкою «🎁 Обрати подарунок» у чаті з ботом @tb_newyear_gifts_bot.');
+  else load();
+})();
+</script>
+</body>
+</html>
