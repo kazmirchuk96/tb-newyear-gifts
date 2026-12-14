@@ -1289,7 +1289,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     return n10 === 1 && n100 !== 11 ? 'людина' : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? 'людини' : 'людей';
   }
   function times(n) { var n10 = n % 10, n100 = n % 100; return n10 === 1 && n100 !== 11 ? 'раз' : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? 'рази' : 'разів'; }
-  function likesHtml(id) { var n = counts[id] || 0; return HEART + (n ? 'Додали в обране ' + n + ' ' + times(n) : 'Ще ніхто не додав в обране'); }
+  function likesHtml(id) { var n = counts[id] || 0; return HEART + (n ? 'Зберегли ' + n + ' ' + times(n) : 'Ще ніхто не зберіг'); }
   function showLikes() {
     cards.forEach(function (c) { var el = $('.likes', c), h = likesHtml(c.dataset.id); el.hidden = !h; el.innerHTML = h; });
     if (infoId) { var el = $('.likes', info), h = likesHtml(infoId); el.hidden = !h; el.innerHTML = h; }
