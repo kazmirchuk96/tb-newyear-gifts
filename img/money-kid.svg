@@ -3,7 +3,7 @@
   <g transform="rotate(-8 200 160)">
     <rect x="96" y="70" width="208" height="130" rx="12" fill="#90d8b6"/>
     <rect x="108" y="82" width="184" height="106" rx="8" fill="none" stroke="#183f30" stroke-opacity=".25" stroke-width="2"/>
-    <text x="200" y="146" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-weight="800" font-size="46" fill="#183f30">1500 ₴</text>
+    <text x="200" y="146" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-weight="800" font-size="46" fill="#183f30">1000 ₴</text>
   </g>
   <path d="M70 160 200 236 330 160V276a14 14 0 0 1-14 14H84a14 14 0 0 1-14-14z" fill="#235a43"/>
   <path d="M70 290 175 214M330 290 225 214" stroke="#183f30" stroke-width="3"/>
