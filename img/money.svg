@@ -8,6 +8,6 @@
   <path d="M70 160 200 236 330 160V276a14 14 0 0 1-14 14H84a14 14 0 0 1-14-14z" fill="#235a43"/>
   <path d="M70 290 175 214M330 290 225 214" stroke="#183f30" stroke-width="3"/>
   <rect x="182" y="198" width="36" height="36" rx="18" fill="#c8202a"/>
-  <path d="M200 206v20M190 216h20" stroke="#f1e6d2" stroke-width="3" stroke-linecap="round"/>
+  <path d="M200 206v20M190 216h20" stroke="#f8f1e6" stroke-width="3" stroke-linecap="round"/>
   <rect x="80" y="316" width="240" height="4" rx="2" fill="#e6dfd2"/>
 </svg>
