@@ -149,6 +149,9 @@ body.has-cart .foot { margin-bottom: 96px; }
 .more-link:hover { text-decoration-color: currentColor; }
 .more-link.no-specs { display: none; }
 .colors { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
+.body { container-type: inline-size; }
+/* вузька картка: «Колір: …» над кружечками, щоб кружечки не переносились */
+@container (max-width: 380px) { .colors { flex-direction: column; align-items: flex-start; gap: 8px; } .colors .sws { justify-content: flex-start; flex-wrap: nowrap; } }
 .cname { font-size: 14px; color: var(--muted); white-space: nowrap; }
 .cname b { color: var(--ink); font-weight: 600; }
 .sws { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
@@ -1500,7 +1503,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     }
     if (infoId) fillInfo();
   }
-  function imgOf(it) { var g = byId[it.id], col = (g.colors || []).filter(function (x) { return x.name === it.color; })[0]; return col ? col.images[0] : g.img; }
+  function imgOf(it) { var g = byId[it.id], col = (g.colors || []).filter(function (x) { return x.name === it.color; })[0]; return (col ? col.images[0] : g.img).replace(/^img\/(?=[^/]+\.jpg$)/, 'img/th/'); }
   $$('.choose[data-id]').forEach(function (b) { b.addEventListener('click', function () { toggle(+b.dataset.id); }); });
 
   /* форма */
