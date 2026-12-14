@@ -51,7 +51,7 @@ h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-sp
 .head p { margin: 0; color: var(--muted); font-size: 15px; text-align: right; }
 
 /* ---------- Каталог ---------- */
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-bottom: 96px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-bottom: 64px; }
 .card { display: flex; flex-direction: column; min-width: 0; border-radius: var(--r); background: var(--tile); overflow: hidden;
   transition: box-shadow .3s var(--ease); }
 .card:hover { box-shadow: 0 18px 40px -24px rgba(0,0,0,.25); }
@@ -91,12 +91,13 @@ h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-sp
 .picked-note b { font-weight: 700; }
 .choose[disabled] { background: #e6e1d8; color: #9a958b; cursor: default; }
 .card.is-picked .choose[disabled] { background: var(--pine); color: #fff; }
-.foot { display: grid; grid-template-columns: 1.3fr 1fr; margin: 56px auto 40px; border-radius: 28px; overflow: hidden; background: var(--tile); }
-.foot-text { display: flex; flex-direction: column; justify-content: center; padding: 56px; }
-.foot h2 { margin: 0; font-size: clamp(34px, 3.8vw, 54px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; }
-.foot p { margin: 18px 0 0; max-width: 460px; color: var(--muted); font-size: 17px; line-height: 1.5; }
-.foot-art { position: relative; min-height: 360px; background: var(--red); }
-.foot-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.foot { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; margin: 0 auto 40px; border-radius: 28px; overflow: hidden; background: var(--pine); color: var(--cream); }
+.foot-text { display: flex; flex-direction: column; justify-content: center; padding: 56px 0 56px 56px; }
+.foot h2 { margin: 0; font-size: clamp(36px, 4vw, 58px); line-height: 1; font-weight: 800; letter-spacing: -.035em; }
+.foot h2 span { color: #ef9a96; }
+.foot p { margin: 20px 0 0; max-width: 440px; color: rgba(241,230,210,.8); font-size: 17px; line-height: 1.5; }
+.foot-art { position: relative; min-height: 340px; }
+.foot-art svg { position: absolute; inset: 28px 24px 32px 0; width: calc(100% - 24px); height: calc(100% - 60px); }
 
 /* ---------- Адмін ---------- */
 .adm { display: none; }
@@ -202,7 +203,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   .belt img { padding: 14px; }
   .head { flex-direction: column; align-items: flex-start; gap: 4px; padding: 36px 4px 14px; }
   .head p { text-align: left; }
-  .grid { grid-template-columns: 1fr; gap: 8px; padding-bottom: 64px; }
+  .grid { grid-template-columns: 1fr; gap: 8px; padding-bottom: 40px; }
   .card { display: grid; grid-template-columns: 132px 1fr; }
   .media { aspect-ratio: auto; height: 100%; min-height: 150px; }
   .slide img { padding: 12px; }
@@ -211,10 +212,11 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   .body h3 { font-size: 16px; }
   .desc { font-size: 13.5px; margin-bottom: 14px; }
   .choose { height: 44px; font-size: 15px; }
-  .foot { grid-template-columns: 1fr; margin: 40px auto 24px; border-radius: 24px; }
-  .foot-text { padding: 32px 24px 28px; }
+  .foot { grid-template-columns: 1fr; margin: 0 auto 24px; border-radius: 24px; }
+  .foot-text { padding: 32px 24px 0; }
   .foot p { font-size: 16px; }
-  .foot-art { min-height: 240px; }
+  .foot-art { min-height: 290px; }
+  .foot-art svg { inset: 16px 16px 24px; width: calc(100% - 32px); height: calc(100% - 40px); }
   dialog { width: 100%; max-width: 100%; max-height: 94dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; }
   dialog[open] { animation: up .35s var(--ease); }
   @keyframes up { from { transform: translateY(100%); } }
@@ -577,19 +579,36 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 </main>
 <footer class="foot wrap">
   <div class="foot-text">
-    <h2>З Новим роком<br>і Різдвом!</h2>
+    <h2>З Новим роком<br>і <span>Різдвом!</span></h2>
     <p>Бажаємо мирного неба, тепла вдома і здоровʼя вам і вашим близьким. Нехай 2027-й буде спокійнішим, а приводів для радості стане більше.</p>
   </div>
   <div class="foot-art" aria-hidden="true">
-    <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMax slice">
-      <path d="M200 60 262 150h-34l58 84h-42l62 86H94l62-86h-42l58-84h-34z" fill="#183f30"/>
-      <rect x="186" y="320" width="28" height="30" fill="#183f30"/>
-      <path d="M200 36l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#f1e6d2"/>
-      <circle cx="180" cy="140" r="9" fill="#f1e6d2"/><circle cx="232" cy="196" r="9" fill="#fff"/><circle cx="168" cy="250" r="9" fill="#fff"/>
-      <circle cx="246" cy="282" r="9" fill="#f1e6d2"/><circle cx="208" cy="236" r="7" fill="#c8202a" stroke="#f1e6d2" stroke-width="3"/>
-      <rect x="64" y="300" width="70" height="50" rx="4" fill="#f1e6d2"/><rect x="94" y="300" width="10" height="50" fill="#c8202a"/>
-      <rect x="270" y="314" width="56" height="36" rx="4" fill="#fff"/><rect x="292" y="314" width="10" height="36" fill="#183f30"/>
-      <rect x="0" y="350" width="400" height="30" fill="#a91a23"/>
+    <svg viewBox="60 14 400 300" preserveAspectRatio="xMidYMid meet">
+      <g fill="#f1e6d2" opacity=".35"><circle cx="175" cy="48" r="3"/><circle cx="343" cy="22" r="1.5"/><circle cx="430" cy="147" r="1.5"/><circle cx="197" cy="159" r="1.5"/><circle cx="269" cy="64" r="1.5"/><circle cx="54" cy="121" r="3"/><circle cx="45" cy="71" r="1.5"/><circle cx="292" cy="118" r="1.5"/><circle cx="433" cy="154" r="1.5"/><circle cx="124" cy="171" r="1.5"/><circle cx="305" cy="159" r="3"/><circle cx="35" cy="66" r="1.5"/><circle cx="295" cy="229" r="2"/><circle cx="158" cy="117" r="2"/><circle cx="286" cy="40" r="2.5"/><circle cx="296" cy="218" r="2"/><circle cx="62" cy="158" r="2"/><circle cx="200" cy="34" r="1.5"/><circle cx="298" cy="25" r="2"/><circle cx="264" cy="184" r="3"/><circle cx="407" cy="90" r="3"/><circle cx="309" cy="126" r="2.5"/><circle cx="163" cy="73" r="2"/><circle cx="367" cy="209" r="2"/><circle cx="51" cy="157" r="2.5"/><circle cx="278" cy="136" r="2.5"/><circle cx="383" cy="124" r="2.5"/><circle cx="321" cy="28" r="1.5"/><circle cx="272" cy="117" r="2"/><circle cx="397" cy="97" r="2"/><circle cx="260" cy="117" r="1.5"/><circle cx="352" cy="29" r="2.5"/><circle cx="184" cy="187" r="2.5"/><circle cx="314" cy="137" r="3"/></g>
+      <rect x="249" y="272" width="22" height="34" rx="3" fill="#0f2a1f"/>
+      <g fill="#2c6b4c" stroke="#2c6b4c" stroke-width="12" stroke-linejoin="round">
+        <path d="M260 62 306 124H214z"/><path d="M260 98 332 190H188z"/><path d="M260 150 360 272H160z"/>
+      </g>
+      <g fill="none" stroke="#f1e6d2" stroke-width="2.5" stroke-linecap="round" opacity=".9">
+        <path d="M222 116Q262 132 298 108"/><path d="M196 178Q258 200 322 168"/><path d="M170 256Q258 282 348 246"/>
+      </g>
+      <g>
+        <circle cx="236" cy="122" r="6" fill="#e0453f"/><circle cx="282" cy="118" r="5" fill="#f1e6d2"/>
+        <circle cx="214" cy="186" r="7" fill="#f1e6d2"/><circle cx="262" cy="192" r="6" fill="#ef9a96"/><circle cx="306" cy="178" r="7" fill="#e0453f"/>
+        <circle cx="194" cy="262" r="7" fill="#e0453f"/><circle cx="240" cy="270" r="6" fill="#f1e6d2"/><circle cx="290" cy="268" r="7" fill="#ef9a96"/><circle cx="334" cy="254" r="6" fill="#f1e6d2"/>
+        <circle cx="250" cy="226" r="5" fill="#f1e6d2"/><circle cx="286" cy="148" r="5" fill="#e0453f"/>
+      </g>
+      <path d="M260 24l6.5 13.2 14.5 2.1-10.5 10.2 2.5 14.5L260 57.2l-13 6.8 2.5-14.5L239 39.3l14.5-2.1z" fill="#f4c95d"/>
+      <g>
+        <rect x="96" y="250" width="78" height="58" rx="6" fill="#c8202a"/>
+        <rect x="129" y="250" width="12" height="58" fill="#f1e6d2"/><rect x="96" y="270" width="78" height="10" fill="#f1e6d2"/>
+        <path d="M135 250c-10-16-30-18-30-8s18 10 30 8zM135 250c10-16 30-18 30-8s-18 10-30 8z" fill="none" stroke="#f1e6d2" stroke-width="6" stroke-linejoin="round"/>
+      </g>
+      <g>
+        <rect x="350" y="264" width="64" height="44" rx="6" fill="#f1e6d2"/>
+        <rect x="376" y="264" width="12" height="44" fill="#c8202a"/>
+        <path d="M382 264c-8-13-25-15-25-7s15 9 25 7zM382 264c8-13 25-15 25-7s-15 9-25 7z" fill="none" stroke="#c8202a" stroke-width="5" stroke-linejoin="round"/>
+      </g>
     </svg>
   </div>
 </footer>
