@@ -87,7 +87,16 @@ h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-sp
 .card.is-picked .choose .ok-ico { display: block; }
 .card.is-picked { box-shadow: inset 0 0 0 2px var(--green); }
 
-.foot { padding: 0 0 48px; color: var(--muted); font-size: 14px; }
+.picked-note { margin: -8px 0 20px; padding: 14px 18px; border-radius: 14px; background: #e3f1e8; color: var(--pine); font-size: 15px; }
+.picked-note b { font-weight: 700; }
+.choose[disabled] { background: #e6e1d8; color: #9a958b; cursor: default; }
+.card.is-picked .choose[disabled] { background: var(--pine); color: #fff; }
+.foot { display: grid; grid-template-columns: 1.3fr 1fr; margin: 56px auto 40px; border-radius: 28px; overflow: hidden; background: var(--tile); }
+.foot-text { display: flex; flex-direction: column; justify-content: center; padding: 56px; }
+.foot h2 { margin: 0; font-size: clamp(34px, 3.8vw, 54px); line-height: 1.02; font-weight: 800; letter-spacing: -.035em; }
+.foot p { margin: 18px 0 0; max-width: 460px; color: var(--muted); font-size: 17px; line-height: 1.5; }
+.foot-art { position: relative; min-height: 360px; background: var(--red); }
+.foot-art svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 /* ---------- Адмін ---------- */
 .adm { display: none; }
@@ -146,9 +155,9 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 .more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .3s var(--ease), opacity .25s, margin .3s var(--ease); }
 .more > div { overflow: hidden; }
 .more.open { grid-template-rows: 1fr; opacity: 1; margin-top: 10px; }
-.submit { width: 100%; height: 54px; margin-top: 16px; border: 0; border-radius: 999px; background: var(--red); color: #fff; font-size: 16px; font-weight: 600;
+.submit { width: 100%; height: 54px; margin-top: 16px; border: 0; border-radius: 10px; background: var(--green); color: #fff; font-size: 16px; font-weight: 700;
   display: flex; align-items: center; justify-content: center; gap: 10px; transition: background .2s, transform .15s; }
-.submit:hover { background: var(--red-2); }
+.submit:hover { background: var(--green-2); }
 .submit:active { transform: scale(.98); }
 .submit[disabled] { opacity: .75; cursor: progress; }
 .spin { display: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .8s linear infinite; }
@@ -162,7 +171,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 .sheet.ok .form { display: none; }
 .sheet.ok .pane { display: flex; align-items: center; justify-content: center; }
 .sheet.ok .done { display: block; animation: fade .3s; }
-.mark { width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 50%; background: var(--red); display: grid; place-items: center; }
+.mark { width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
 .done h2 { padding: 0; }
 .done p { max-width: 340px; margin: 0 auto 8px; color: var(--muted); font-size: 15px; }
 .ord { font-size: 13px !important; margin-bottom: 24px !important; }
@@ -202,7 +211,10 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   .body h3 { font-size: 16px; }
   .desc { font-size: 13.5px; margin-bottom: 14px; }
   .choose { height: 44px; font-size: 15px; }
-  .foot { padding: 0 4px 40px; }
+  .foot { grid-template-columns: 1fr; margin: 40px auto 24px; border-radius: 24px; }
+  .foot-text { padding: 32px 24px 28px; }
+  .foot p { font-size: 16px; }
+  .foot-art { min-height: 240px; }
   dialog { width: 100%; max-width: 100%; max-height: 94dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; }
   dialog[open] { animation: up .35s var(--ease); }
   @keyframes up { from { transform: translateY(100%); } }
@@ -233,8 +245,9 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 
   <div class="head">
     <h2>Подарунки</h2>
-    <p>36 варіантів · можна передумати й обрати інший</p>
+    <p>36 варіантів · обрати можна один подарунок</p>
   </div>
+  <p class="picked-note" id="picked-note" hidden>Ви обрали <b></b>. Заявку прийнято, змінити її не можна. Якщо сталася помилка, напишіть нам у Mattermost.</p>
   <div class="grid">
     <article class="card" data-id="1">
       <div class="media"><div class="slides"><div class="slide"><img src="img/1-1.jpg" alt="Колонка JBL Clip 5" loading="eager" decoding="async"></div><div class="slide"><img src="img/1-2.jpg" alt="Колонка JBL Clip 5" loading="eager" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
@@ -562,7 +575,24 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     </article>
   </div>
 </main>
-<footer class="foot wrap">З Новим роком і Різдвом!</footer>
+<footer class="foot wrap">
+  <div class="foot-text">
+    <h2>З Новим роком<br>і Різдвом!</h2>
+    <p>Бажаємо мирного неба, тепла вдома і здоровʼя вам і вашим близьким. Нехай 2027-й буде спокійнішим, а приводів для радості стане більше.</p>
+  </div>
+  <div class="foot-art" aria-hidden="true">
+    <svg viewBox="0 0 400 380" preserveAspectRatio="xMidYMax slice">
+      <path d="M200 60 262 150h-34l58 84h-42l62 86H94l62-86h-42l58-84h-34z" fill="#183f30"/>
+      <rect x="186" y="320" width="28" height="30" fill="#183f30"/>
+      <path d="M200 36l7 14 15 2-11 10 3 15-14-7-14 7 3-15-11-10 15-2z" fill="#f1e6d2"/>
+      <circle cx="180" cy="140" r="9" fill="#f1e6d2"/><circle cx="232" cy="196" r="9" fill="#fff"/><circle cx="168" cy="250" r="9" fill="#fff"/>
+      <circle cx="246" cy="282" r="9" fill="#f1e6d2"/><circle cx="208" cy="236" r="7" fill="#c8202a" stroke="#f1e6d2" stroke-width="3"/>
+      <rect x="64" y="300" width="70" height="50" rx="4" fill="#f1e6d2"/><rect x="94" y="300" width="10" height="50" fill="#c8202a"/>
+      <rect x="270" y="314" width="56" height="36" rx="4" fill="#fff"/><rect x="292" y="314" width="10" height="36" fill="#183f30"/>
+      <rect x="0" y="350" width="400" height="30" fill="#a91a23"/>
+    </svg>
+  </div>
+</footer>
 
 <div class="admbar" role="region" aria-label="Адмін">
   <span id="a-orders"></span><span id="a-sum"></span>
@@ -601,7 +631,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="submit" type="submit"><i class="spin"></i><span>Підтвердити</span></button>
         <p class="server-err" role="alert"></p>
-        <p class="fine">Якщо ви вже обирали, новий вибір замінить попередній.</p>
+        <p class="fine">Після підтвердження змінити подарунок не вийде.</p>
       </form>
       <div class="done" role="status">
         <div class="mark"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.5l4.5 4.5L20 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -647,13 +677,20 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     }, { passive: true });
   });
 
+  var admin = null;
+  try { admin = localStorage.getItem(AKEY); } catch (e) {}
+
   /* поточний вибір */
   function showPicked() {
     cards.forEach(function (c) {
       var on = !!saved.id && +c.dataset.id === +saved.id;
       c.classList.toggle('is-picked', on);
       $('.choose span', c).textContent = on ? 'Обрано' : 'Обрати';
+      $('.choose', c).disabled = !!saved.id && !admin;
     });
+    var note = $('#picked-note');
+    note.hidden = !saved.id || !byId[saved.id];
+    if (!note.hidden) $('b', note).textContent = byId[saved.id].name;
   }
   showPicked();
 
@@ -732,13 +769,18 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     btn.disabled = true; label.textContent = 'Надсилаємо…'; err.classList.remove('show');
     api({ action: 'order', payload: p })
       .then(function (r) {
+        if (r && r.already && byId[r.giftId]) {
+          saved = { id: +r.giftId, fullName: p.fullName, phone: p.phone, city: p.city, branch: p.branch };
+          try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+          showPicked();
+        }
         if (!r || !r.ok) { var x = new Error((r && r.error) || 'Не вдалося зберегти вибір. Спробуйте ще раз.'); x.server = true; throw x; }
         saved = { id: cur.id, fullName: p.fullName, phone: p.phone, city: p.city, branch: p.branch,
           otherRecipient: on, recipientName: p.recipientName, recipientPhone: p.recipientPhone };
         try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
         $('.gname', dlg).textContent = cur.name;
         $('.addr', dlg).textContent = p.city + ', ' + p.branch;
-        $('.ord', dlg).textContent = 'Номер заявки ' + r.orderNo + (r.replaced ? '. Попередній вибір замінено.' : '');
+        $('.ord', dlg).textContent = 'Номер заявки ' + r.orderNo + '.';
         sheet.classList.add('ok');
         showPicked();
         if (admin) loadAdmin();
@@ -751,10 +793,10 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   });
 
   /* режим адміна: #admin=<ключ>; ціни приходять із сервера лише з правильним ключем */
-  var admin = null;
   var m = location.hash.match(/admin=([\w-]+)/);
   if (m) { try { localStorage.setItem(AKEY, m[1]); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); }
   try { admin = localStorage.getItem(AKEY); } catch (e) {}
+  showPicked();
   var money = function (n) { return n === null || n === undefined ? '—' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴'; };
   function loadAdmin() {
     api({ action: 'admin', key: admin }).then(function (r) {
