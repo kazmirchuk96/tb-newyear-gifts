@@ -6,15 +6,18 @@
 <title>Новорічні подарунки 2027</title>
 <meta name="description" content="Новорічні подарунки для команди.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#c8202a">
+<meta name="theme-color" content="#183f30">
 <meta property="og:title" content="Новорічні подарунки 2027">
 <meta property="og:image" content="https://gifts.traffic-bureau.com/img/23-2.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23d7262b%22/><path d=%22M7 14h18v12H7zM5 10h22v4H5zM16 10v16%22 fill=%22none%22 stroke=%22white%22 stroke-width=%222%22/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
   --bg: #f3eee5; --tile: #ffffff; --ink: #14140f; --muted: #6c675e; --line: #e3dccf;
-  --red: #c8202a; --red-2: #a91a23; --pine: #183f30; --pine-2: #235a43; --cream: #f1e6d2;
-  --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --red: #c8202a; --red-2: #a91a23; --pine: #183f30; --green: #009a44; --green-2: #00843a; --pine-2: #235a43; --cream: #f1e6d2;
+  --font: "Onest", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
   --ease: cubic-bezier(.2, .7, .2, 1);
   --r: 22px;
 }
@@ -30,36 +33,28 @@ button { cursor: pointer; }
 .logo { height: 32px; width: auto; }
 
 /* ---------- Перший блок ---------- */
-.hero { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 12px; padding: 20px 0 12px; }
-.hero-main { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; min-height: 420px;
-  padding: 36px; border-radius: var(--r); background: var(--red); color: #fff; }
-/* стрічка й бант: блок як загорнутий подарунок */
-.hero-main::before, .hero-main::after { content: ""; position: absolute; background: var(--cream); }
-.hero-main::before { top: 0; bottom: 0; right: 14%; width: 34px; box-shadow: inset 6px 0 0 rgba(0,0,0,.06), inset -6px 0 0 rgba(0,0,0,.06); }
-.hero-main::after { left: 0; right: 0; top: 14%; height: 34px; box-shadow: inset 0 6px 0 rgba(0,0,0,.06), inset 0 -6px 0 rgba(0,0,0,.06); }
-.bow { position: absolute; z-index: 1; right: calc(14% + 17px); top: calc(14% + 17px); width: 150px; transform: translate(50%, -58%); }
-.hero-main h1, .hero-main p { position: relative; z-index: 1; max-width: 70%; }
-.pine { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 28px;
-  border-radius: var(--r); background: var(--pine); color: var(--cream); }
-.pine .tree { position: absolute; right: -6%; bottom: -4%; width: 72%; }
-.pine small { position: relative; font-size: 15px; color: rgba(241,230,210,.8); }
-.pine b { position: relative; display: block; font-size: clamp(56px, 6vw, 88px); line-height: .9; font-weight: 700; letter-spacing: -.05em; }
-.pine span { position: relative; font-size: 17px; font-weight: 600; }
-h1 { margin: 0; font-size: clamp(40px, 4.6vw, 66px); line-height: .95; font-weight: 700; letter-spacing: -.045em; }
-.hero-main p { margin: 0; max-width: 340px; font-size: 17px; line-height: 1.45; color: rgba(255,255,255,.88); }
-.hero-tile { border-radius: var(--r); background: var(--tile); overflow: hidden; }
-.hero-tile img { width: 100%; height: 100%; object-fit: contain; padding: 10%; }
+.hero { margin-top: 20px; border-radius: 28px; background: var(--pine); color: var(--cream); overflow: hidden; }
+.hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; padding: 48px 48px 36px; }
+h1 { margin: 0; font-size: clamp(44px, 5.6vw, 84px); line-height: .98; font-weight: 800; letter-spacing: -.035em; }
+h1 span { color: #ef9a96; }
+.hero-top p { margin: 0; max-width: 330px; font-size: 17px; line-height: 1.45; color: rgba(241,230,210,.82); }
+.hero-top p b { color: var(--cream); font-weight: 700; }
+.belt-wrap { overflow: hidden; padding-bottom: 40px; }
+.belt { display: flex; gap: 14px; width: max-content; animation: belt 60s linear infinite; }
+.belt-wrap:hover .belt { animation-play-state: paused; }
+.belt div { width: 190px; height: 190px; flex: none; border-radius: 22px; background: #fff; }
+.belt img { width: 100%; height: 100%; object-fit: contain; padding: 22px; }
+@keyframes belt { to { transform: translateX(calc(-50% - 7px)); } }
 
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 56px 0 20px; }
 h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.03em; }
 .head p { margin: 0; color: var(--muted); font-size: 15px; text-align: right; }
 
 /* ---------- Каталог ---------- */
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; padding-bottom: 96px; }
+.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding-bottom: 96px; }
 .card { display: flex; flex-direction: column; min-width: 0; border-radius: var(--r); background: var(--tile); overflow: hidden;
   transition: box-shadow .3s var(--ease); }
 .card:hover { box-shadow: 0 18px 40px -24px rgba(0,0,0,.25); }
-.card.is-picked { box-shadow: inset 0 0 0 2px var(--red); }
 .media { position: relative; aspect-ratio: 1 / 1; background: var(--tile); }
 .slides { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
 .slides::-webkit-scrollbar { display: none; }
@@ -76,17 +71,21 @@ h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-sp
   .card:hover .slide img { transform: scale(1.04); }
   .dots { display: none; }
 }
-.body { display: flex; flex-direction: column; flex: 1; padding: 4px 20px 20px; }
-.body h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; }
-.desc { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
-.choose { margin-top: auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 44px; padding: 0 18px;
-  border: 0; border-radius: 999px; background: var(--bg); font-size: 15px; font-weight: 600;
-  transition: background .2s, color .2s, transform .15s; }
-.choose:hover { background: var(--ink); color: #fff; }
-.choose:active { transform: scale(.97); }
-.ico { width: 17px; height: 17px; flex: none; transition: transform .25s var(--ease); }
-.choose:hover .ico { transform: translateX(3px); }
-.card.is-picked .choose { background: var(--red); color: #fff; }
+.body { display: flex; flex-direction: column; flex: 1; padding: 4px 24px 24px; }
+.body h3 { margin: 0 0 6px; font-size: 20px; line-height: 1.3; font-weight: 600; letter-spacing: -.01em; }
+.desc { margin: 0 0 20px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.choose { margin-top: auto; display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 50px; padding: 0 18px;
+  border: 0; border-radius: 10px; background: var(--green); color: #fff; font-size: 16px; font-weight: 700;
+  transition: background .2s, transform .15s; }
+.choose:hover { background: var(--green-2); }
+.choose:active { transform: scale(.98); }
+.ico { width: 17px; height: 17px; flex: none; }
+.gift-ico { width: 20px; height: 20px; flex: none; }
+.choose .ok-ico { display: none; }
+.card.is-picked .choose { background: var(--pine); }
+.card.is-picked .choose .gift-ico { display: none; }
+.card.is-picked .choose .ok-ico { display: block; }
+.card.is-picked { box-shadow: inset 0 0 0 2px var(--green); }
 
 .foot { padding: 0 0 48px; color: var(--muted); font-size: 14px; }
 
@@ -118,7 +117,7 @@ dialog[open] { animation: pop .3s var(--ease); }
 .pimg { flex: 1; display: grid; place-items: center; min-height: 0; border-radius: 18px; background: var(--tile); }
 .pimg img { width: 100%; height: 100%; max-height: 360px; object-fit: contain; padding: 10%; }
 .plabel { margin: 18px 0 2px; font-size: 13px; color: var(--muted); }
-.pname { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 650; letter-spacing: -.015em; }
+.pname { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
 .pane { position: relative; overflow-y: auto; max-height: calc(100vh - 40px); padding: 32px; }
 .close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--bg); display: grid; place-items: center; z-index: 2; }
 .close:hover { background: var(--line); }
@@ -170,11 +169,8 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 .done .again { height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; }
 
 /* ---------- Адаптив ---------- */
-@media (max-width: 1180px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 900px) {
-  .hero { grid-template-columns: 1fr 1fr; }
-  .hero-main { grid-column: 1 / -1; min-height: 340px; }
-  .hero-tile, .pine { aspect-ratio: 1 / 1; }
+  .hero-top { flex-direction: column; align-items: flex-start; padding: 40px 32px 28px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .sheet { grid-template-columns: 1fr; min-height: 0; }
   .preview { flex-direction: row; align-items: center; gap: 14px; padding: 16px 64px 16px 16px; }
@@ -187,14 +183,14 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 24px); }
-  .hero { padding-top: 12px; gap: 8px; }
-  .hero-main { min-height: 360px; gap: 12px; padding: 24px; }
-  .hero-main::before { right: 12%; width: 24px; } .hero-main::after { top: 13%; height: 24px; }
-  .bow { width: 104px; right: calc(12% + 12px); top: calc(13% + 12px); }
-  .hero-main h1, .hero-main p { max-width: 78%; }
-  h1 { font-size: clamp(40px, 12vw, 52px); }
-  .hero-main p { font-size: 16px; }
-  .pine { padding: 18px; } .pine small { font-size: 13px; } .pine b { font-size: 52px; } .pine span { font-size: 14px; }
+  .hero { margin-top: 12px; border-radius: 24px; }
+  .hero-top { padding: 32px 22px 24px; gap: 16px; }
+  h1 { font-size: clamp(40px, 11.5vw, 52px); }
+  .hero-top p { font-size: 16px; }
+  .belt-wrap { padding-bottom: 22px; }
+  .belt { gap: 10px; }
+  .belt div { width: 128px; height: 128px; border-radius: 18px; }
+  .belt img { padding: 14px; }
   .head { flex-direction: column; align-items: flex-start; gap: 4px; padding: 36px 4px 14px; }
   .head p { text-align: left; }
   .grid { grid-template-columns: 1fr; gap: 8px; padding-bottom: 64px; }
@@ -205,7 +201,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   .body { padding: 16px 16px 16px 4px; }
   .body h3 { font-size: 16px; }
   .desc { font-size: 13.5px; margin-bottom: 14px; }
-  .choose { align-self: flex-start; height: 40px; font-size: 14px; }
+  .choose { height: 44px; font-size: 15px; }
   .foot { padding: 0 4px 40px; }
   dialog { width: 100%; max-width: 100%; max-height: 94dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; }
   dialog[open] { animation: up .35s var(--ease); }
@@ -228,26 +224,11 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 
 <main class="wrap">
   <section class="hero">
-    <div class="hero-main">
-      <svg class="bow" viewBox="0 0 150 100" aria-hidden="true">
-        <path d="M75 50C55 20 18 10 12 30s28 36 63 20zM75 50c20-30 57-40 63-20s-28 36-63 20z" fill="#f1e6d2" stroke="rgba(0,0,0,.08)" stroke-width="3"/>
-        <path d="M70 54 52 96l14-6 8 10 4-44zM80 54l18 42-14-6-8 10-4-44z" fill="#e6d7bd"/>
-        <circle cx="75" cy="50" r="11" fill="#e6d7bd"/>
-      </svg>
-      <h1>Новорічні подарунки 2027</h1>
-      <p>Оберіть один подарунок зі списку нижче. Ми надішлемо його Новою поштою до свят.</p>
+    <div class="hero-top">
+      <h1>Новорічні<br>подарунки <span>2027</span></h1>
+      <p>Оберіть один подарунок зі списку нижче, і ми надішлемо його Новою поштою до свят. <b id="countdown"></b></p>
     </div>
-    <div class="hero-tile"><img src="img/23-2.jpg" alt=""></div>
-    <div class="pine" id="countdown">
-      <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
-        <path d="M60 8 92 58H74l30 44H82l30 40H8l30-40H16l30-44H28z" fill="#235a43"/>
-        <rect x="52" y="142" width="16" height="8" fill="#235a43"/>
-        <circle cx="48" cy="64" r="5" fill="#c8202a"/><circle cx="74" cy="92" r="5" fill="#f1e6d2"/><circle cx="44" cy="118" r="5" fill="#f1e6d2"/>
-        <circle cx="80" cy="128" r="5" fill="#c8202a"/><circle cx="62" cy="40" r="4" fill="#f1e6d2"/>
-      </svg>
-      <small>До Нового року</small>
-      <div><b>—</b><span></span></div>
-    </div>
+    <div class="belt-wrap" aria-hidden="true"><div class="belt"><div><img src="img/1-1.jpg" alt="" loading="eager"></div><div><img src="img/23-2.jpg" alt="" loading="eager"></div><div><img src="img/15-1.jpg" alt="" loading="eager"></div><div><img src="img/27-1.jpg" alt="" loading="eager"></div><div><img src="img/19-1.jpg" alt="" loading="eager"></div><div><img src="img/37-2.jpg" alt="" loading="eager"></div><div><img src="img/26-2.jpg" alt="" loading="eager"></div><div><img src="img/8-1.jpg" alt="" loading="eager"></div><div><img src="img/22-2.jpg" alt="" loading="eager"></div><div><img src="img/20-1.jpg" alt="" loading="eager"></div><div><img src="img/1-1.jpg" alt="" loading="eager"></div><div><img src="img/23-2.jpg" alt="" loading="eager"></div><div><img src="img/15-1.jpg" alt="" loading="eager"></div><div><img src="img/27-1.jpg" alt="" loading="eager"></div><div><img src="img/19-1.jpg" alt="" loading="eager"></div><div><img src="img/37-2.jpg" alt="" loading="eager"></div><div><img src="img/26-2.jpg" alt="" loading="eager"></div><div><img src="img/8-1.jpg" alt="" loading="eager"></div><div><img src="img/22-2.jpg" alt="" loading="eager"></div><div><img src="img/20-1.jpg" alt="" loading="eager"></div></div></div>
   </section>
 
   <div class="head">
@@ -259,324 +240,324 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
       <div class="media"><div class="slides"><div class="slide"><img src="img/1-1.jpg" alt="Колонка JBL Clip 5" loading="eager" decoding="async"></div><div class="slide"><img src="img/1-2.jpg" alt="Колонка JBL Clip 5" loading="eager" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Колонка JBL Clip 5</h3>
-        <p class="desc">Маленька портативна колонка з гучним звуком і зручним карабіном: її можна причепити до рюкзака чи сумки. Працює до 12 годин, не боїться води й пилу (IP67). Підійде для дому, подорожей і прогулянок.</p>
+        <p class="desc">Маленька колонка з гучним звуком і карабіном для рюкзака. Працює до 12 годин, не боїться води й пилу.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="1"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="1"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="3">
       <div class="media"><div class="slides"><div class="slide"><img src="img/3-1.jpg" alt="Навушники JBL Tune 720BT" loading="eager" decoding="async"></div><div class="slide"><img src="img/3-2.jpg" alt="Навушники JBL Tune 720BT" loading="eager" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Навушники JBL Tune 720BT</h3>
-        <p class="desc">Бездротові накладні навушники з фірмовим басом JBL. Легкі, складаються, звук можна налаштувати в застосунку. Підійдуть для музики, дороги й дзвінків.</p>
+        <p class="desc">Бездротові накладні навушники з фірмовим басом JBL. Легкі, складаються, звук налаштовується в застосунку.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="3"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="3"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="4">
       <div class="media"><div class="slides"><div class="slide"><img src="img/4-1.jpg" alt="Клавіатура Logitech Pebble Keys 2 K380s" loading="eager" decoding="async"></div><div class="slide"><img src="img/4-2.jpg" alt="Клавіатура Logitech Pebble Keys 2 K380s" loading="eager" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Клавіатура Logitech Pebble Keys 2 K380s</h3>
-        <p class="desc">Тонка безшумна Bluetooth-клавіатура, яка підключається до трьох пристроїв і перемикається між ними однією кнопкою. Працює з ноутбуком, планшетом і телефоном. Підійде для роботи вдома й у дорозі.</p>
+        <p class="desc">Тонка тиха клавіатура для ноутбука, планшета й телефону. Перемикається між трьома пристроями однією кнопкою.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="4"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="4"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="7">
       <div class="media"><div class="slides"><div class="slide"><img src="img/7-1.jpg" alt="Електрична зубна щітка Philips Sonicare 5300" loading="eager" decoding="async"></div><div class="slide"><img src="img/7-2.jpg" alt="Електрична зубна щітка Philips Sonicare 5300" loading="eager" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Електрична зубна щітка Philips Sonicare 5300</h3>
-        <p class="desc">Звукова щітка з двома рівнями інтенсивності й датчиком тиску, який підкаже, якщо тиснете занадто сильно. Один заряд — до трьох тижнів чищення. Насадка допомагає прибирати наліт і підтримувати білизну зубів.</p>
+        <p class="desc">Звукова щітка з датчиком тиску і двома режимами. Один заряд — до трьох тижнів, насадка допомагає прибрати наліт.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="7"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="7"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="8">
       <div class="media"><div class="slides"><div class="slide"><img src="img/8-1.jpg" alt="Фен Philips 5000 Series" loading="lazy" decoding="async"></div><div class="slide"><img src="img/8-2.jpg" alt="Фен Philips 5000 Series" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Фен Philips 5000 Series</h3>
-        <p class="desc">Потужний фен на 2300 Вт з іонізацією та захистом від перегрівання волосся. Шість режимів температури й швидкості, кнопка холодного повітря. Ручка складається, тож фен зручно брати в поїздки.</p>
+        <p class="desc">Фен на 2300 Вт з іонізацією і захистом волосся від перегріву. Шість режимів, ручка складається для поїздок.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="8"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="8"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="10">
       <div class="media"><div class="slides"><div class="slide"><img src="img/10-1.jpg" alt="Електропростирадло Medisana HU 666" loading="lazy" decoding="async"></div><div class="slide"><img src="img/10-2.jpg" alt="Електропростирадло Medisana HU 666" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Електропростирадло Medisana HU 666</h3>
-        <p class="desc">Флісове простирадло з підігрівом і трьома рівнями тепла. Має захист від перегріву і само вимикається через 3 години. Підійде для холодних вечорів і затишного сну взимку.</p>
+        <p class="desc">Флісове простирадло з підігрівом і трьома рівнями тепла. Саме вимикається через 3 години, щоб не перегрітися.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="10"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="10"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="11">
       <div class="media"><div class="slides"><div class="slide"><img src="img/11-1.jpg" alt="LEGO Technic Ford Bronco" loading="lazy" decoding="async"></div><div class="slide"><img src="img/11-2.jpg" alt="LEGO Technic Ford Bronco" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>LEGO Technic Ford Bronco</h3>
-        <p class="desc">Модель позашляховика Ford Bronco з підвіскою, двигуном V6 і багажником на даху. Кермо працює через запасне колесо ззаду. Підійде для тих, хто любить збирати техніку.</p>
+        <p class="desc">Модель позашляховика Ford Bronco з підвіскою і двигуном V6. Кермо працює через запасне колесо ззаду.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="11"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="11"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="12">
       <div class="media"><div class="slides"><div class="slide"><img src="img/12-1.jpg" alt="Колонка JBL Go 4" loading="lazy" decoding="async"></div><div class="slide"><img src="img/12-2.jpg" alt="Колонка JBL Go 4" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Колонка JBL Go 4</h3>
-        <p class="desc">Компактна портативна Bluetooth-колонка з чистим і гучним звуком. Працює від акумулятора до 7 годин, захищена від води й пилу. Підійде для дому, подорожей або невеликих зустрічей.</p>
+        <p class="desc">Компактна колонка з чистим і гучним звуком для дому й поїздок. Працює до 7 годин, захищена від води й пилу.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="12"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="12"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="13">
       <div class="media"><div class="slides"><div class="slide"><img src="img/13-1.jpg" alt="Колонка JBL Go 5" loading="lazy" decoding="async"></div><div class="slide"><img src="img/13-2.jpg" alt="Колонка JBL Go 5" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Колонка JBL Go 5</h3>
-        <p class="desc">Кишенькова колонка з підсвіткою, Bluetooth 6.0 і захистом IP68: витримує навіть занурення у воду. Легко поміститься в сумку. Підійде для пляжу, прогулянок і поїздок.</p>
+        <p class="desc">Кишенькова колонка з підсвіткою і захистом IP68: витримує навіть занурення у воду. Легко поміститься в сумку.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="13"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="13"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="14">
       <div class="media"><div class="slides"><div class="slide"><img src="img/14-1.jpg" alt="Колонка Xiaomi Sound Outdoor" loading="lazy" decoding="async"></div><div class="slide"><img src="img/14-2.jpg" alt="Колонка Xiaomi Sound Outdoor" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Колонка Xiaomi Sound Outdoor</h3>
-        <p class="desc">Портативна колонка потужністю 30 Вт з глибоким басом. Працює до 12 годин і не боїться дощу (IP67). Дві колонки можна об&#x27;єднати в стереопару.</p>
+        <p class="desc">Портативна колонка на 30 Вт з глибоким басом. Працює до 12 годин, не боїться дощу, дві можна обʼєднати в пару.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="14"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="14"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="15">
       <div class="media"><div class="slides"><div class="slide"><img src="img/15-1.jpg" alt="Навушники JBL Tune 670NC" loading="lazy" decoding="async"></div><div class="slide"><img src="img/15-2.jpg" alt="Навушники JBL Tune 670NC" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Навушники JBL Tune 670NC</h3>
-        <p class="desc">Бездротові накладні навушники з активним шумозаглушенням: можна вимкнути зайвий шум або, навпаки, чути, що відбувається навколо. Фірмовий бас JBL і керування через застосунок. Підійдуть для роботи, навчання й дороги.</p>
+        <p class="desc">Накладні навушники з активним шумозаглушенням і фірмовим басом JBL. Шум можна вимкнути або, навпаки, чути все довкола.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="15"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="15"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="16">
       <div class="media"><div class="slides"><div class="slide"><img src="img/16-1.jpg" alt="Навушники JBL Tune 680NC" loading="lazy" decoding="async"></div><div class="slide"><img src="img/16-2.jpg" alt="Навушники JBL Tune 680NC" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Навушники JBL Tune 680NC</h3>
-        <p class="desc">Повнорозмірні бездротові навушники з шумозаглушенням і об&#x27;ємним звуком. З кабелем підтримують Hi-Res. Підійдуть для тих, хто багато слухає музику чи працює в навушниках.</p>
+        <p class="desc">Повнорозмірні навушники з шумозаглушенням і обʼємним звуком. Для тих, хто багато слухає музику чи працює в навушниках.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="16"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="16"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="17">
       <div class="media"><div class="slides"><div class="slide"><img src="img/17-1.jpg" alt="Навушники JBL Tune 730BT" loading="lazy" decoding="async"></div><div class="slide"><img src="img/17-2.jpg" alt="Навушники JBL Tune 730BT" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Навушники JBL Tune 730BT</h3>
-        <p class="desc">Легкі бездротові навушники з м&#x27;якими амбушурами, в яких зручно довго. Працюють до 76 годин без підзарядки, 40-мм динаміки дають насичений бас і чіткі високі. Підійдуть для музики, подкастів і тренувань.</p>
+        <p class="desc">Легкі навушники з мʼякими амбушурами, в яких зручно довго. Працюють до 76 годин без підзарядки.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="17"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="17"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="18">
       <div class="media"><div class="slides"><div class="slide"><img src="img/18-1.jpg" alt="Навушники Baseus Bowie H1s" loading="lazy" decoding="async"></div></div></div>
       <div class="body">
         <h3>Навушники Baseus Bowie H1s</h3>
-        <p class="desc">Бездротові накладні навушники з шумозаглушенням і довгою автономністю. Підходять для музики, дзвінків і фільмів. Зручні і в офісі, і в подорожі.</p>
+        <p class="desc">Накладні навушники з шумозаглушенням і довгою автономністю. Зручні для музики, дзвінків і фільмів у дорозі.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="18"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="18"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="19">
       <div class="media"><div class="slides"><div class="slide"><img src="img/19-1.jpg" alt="Геймпад Sony DualSense для PS5" loading="lazy" decoding="async"></div><div class="slide"><img src="img/19-2.jpg" alt="Геймпад Sony DualSense для PS5" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Геймпад Sony DualSense для PS5</h3>
-        <p class="desc">Оригінальний бездротовий контролер для PlayStation 5 з тактильною віддачею й адаптивними тригерами. Має вбудований мікрофон і роз&#x27;єм для гарнітури. Підійде для тих, хто грає на PS5 або ПК.</p>
+        <p class="desc">Оригінальний бездротовий контролер для PlayStation 5 з тактильною віддачею. Працює також з компʼютером.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="19"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="19"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="20">
       <div class="media"><div class="slides"><div class="slide"><img src="img/20-1.jpg" alt="Фітнес-браслет Xiaomi Smart Band 11" loading="lazy" decoding="async"></div></div></div>
       <div class="body">
         <h3>Фітнес-браслет Xiaomi Smart Band 11</h3>
-        <p class="desc">Браслет з яскравим AMOLED-екраном, який рахує кроки, пульс, кисень у крові, стрес і якість сну. Підходить для тренувань і плавання. Показує сповіщення з телефону.</p>
+        <p class="desc">Браслет з яскравим екраном, що рахує кроки, пульс, стрес і якість сну. Можна плавати, показує сповіщення.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="20"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="20"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="21">
       <div class="media"><div class="slides"><div class="slide"><img src="img/21-1.jpg" alt="Електрична зубна щітка Philips Sonicare 2100" loading="lazy" decoding="async"></div><div class="slide"><img src="img/21-2.jpg" alt="Електрична зубна щітка Philips Sonicare 2100" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Електрична зубна щітка Philips Sonicare 2100</h3>
-        <p class="desc">Звукова зубна щітка для щоденного догляду, м&#x27;яко очищає зуби й лінію ясен. Насадка InterCare дістає між зубами й у важкодоступних місцях. Таймер кожні 30 секунд підказує, коли перейти до іншої ділянки.</p>
+        <p class="desc">Звукова щітка, яка мʼяко чистить зуби й лінію ясен. Таймер кожні 30 секунд підказує, коли перейти далі.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="21"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="21"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="22">
       <div class="media"><div class="slides"><div class="slide"><img src="img/22-1.jpg" alt="LEGO Technic BMW M4 GT3 EVO" loading="lazy" decoding="async"></div><div class="slide"><img src="img/22-2.jpg" alt="LEGO Technic BMW M4 GT3 EVO" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>LEGO Technic BMW M4 GT3 EVO</h3>
-        <p class="desc">Модель гоночного BMW з робочим кермом, 6-циліндровим двигуном і дверима, що відкриваються. 747 деталей. У комплекті код на цифрову версію авто в грі Asphalt Legends.</p>
+        <p class="desc">Модель гоночного BMW з робочим кермом і 6-циліндровим двигуном, 747 деталей. Є код на авто в грі Asphalt Legends.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="22"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="22"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="23">
       <div class="media"><div class="slides"><div class="slide"><img src="img/23-1.jpg" alt="LEGO Technic Ferrari FXX K" loading="lazy" decoding="async"></div><div class="slide"><img src="img/23-2.jpg" alt="LEGO Technic Ferrari FXX K" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>LEGO Technic Ferrari FXX K</h3>
-        <p class="desc">Модель суперкара Ferrari з дверима «метелик», двигуном V12 з рухомими поршнями та диференціалом. Збирати цікаво, а готова модель гарно виглядає на полиці. Підійде шанувальникам Ferrari.</p>
+        <p class="desc">Модель суперкара Ferrari з дверима «метелик» і двигуном V12 з рухомими поршнями. Гарно виглядає на полиці.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="23"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="23"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="24">
       <div class="media"><div class="slides"><div class="slide"><img src="img/24-1.jpg" alt="LEGO Speed Champions Jaguar Project 7 і Land Rover Defender" loading="lazy" decoding="async"></div><div class="slide"><img src="img/24-2.jpg" alt="LEGO Speed Champions Jaguar Project 7 і Land Rover Defender" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>LEGO Speed Champions Jaguar Project 7 і Land Rover Defender</h3>
-        <p class="desc">Набір з двох британських авто: гоночного Jaguar і позашляховика Land Rover Defender з багажником на даху. 740 деталей і дві мініфігурки водіїв. Підійде для колекції або як подарунок дитині від 10 років.</p>
+        <p class="desc">Два британські авто в одному наборі: гоночний Jaguar і позашляховик Defender. 740 деталей і дві мініфігурки.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="24"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="24"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="25">
       <div class="media"><div class="slides"><div class="slide"><img src="img/25-1.jpg" alt="LEGO Speed Champions McLaren F1 MCL38" loading="lazy" decoding="async"></div><div class="slide"><img src="img/25-2.jpg" alt="LEGO Speed Champions McLaren F1 MCL38" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>LEGO Speed Champions McLaren F1 MCL38</h3>
-        <p class="desc">Модель боліда Формули-1 McLaren довжиною 20 см з мініфігуркою пілота. Кабіна відкривається, є заднє крило й шини Pirelli. Підійде фанатам Формули-1.</p>
+        <p class="desc">Модель боліда Формули-1 McLaren довжиною 20 см з мініфігуркою пілота. Для фанатів гонок і колекціонерів.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="25"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="25"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="26">
       <div class="media"><div class="slides"><div class="slide"><img src="img/26-1.jpg" alt="LEGO Creator Середньовічний дракон" loading="lazy" decoding="async"></div><div class="slide"><img src="img/26-2.jpg" alt="LEGO Creator Середньовічний дракон" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>LEGO Creator Середньовічний дракон</h3>
-        <p class="desc">Набір 3 в 1: з тих самих деталей можна зібрати дракона або інших казкових істот. Зібраний дракон має 52 см у розмаху. Підійде для дорослих і дітей, які люблять фентезі.</p>
+        <p class="desc">Набір 3 в 1: з тих самих деталей можна зібрати дракона або інших казкових істот. Дракон має 52 см у розмаху.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="26"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="26"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="27">
       <div class="media"><div class="slides"><div class="slide"><img src="img/27-1.jpg" alt="Настільна гра Dixit Odyssey" loading="lazy" decoding="async"></div><div class="slide"><img src="img/27-2.jpg" alt="Настільна гра Dixit Odyssey" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Настільна гра Dixit Odyssey</h3>
-        <p class="desc">Асоціативна гра з красивими ілюстраціями для великої компанії: грати можуть від 3 до 12 людей. Є окремий режим для вечірок. Українською мовою.</p>
+        <p class="desc">Асоціативна гра з красивими ілюстраціями, у яку можна грати від 3 до 12 людей. Є режим для вечірок.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="27"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="27"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="28">
       <div class="media"><div class="slides"><div class="slide"><img src="img/28-1.jpg" alt="LEGO Speed Champions Red Bull Racing RB20" loading="lazy" decoding="async"></div><div class="slide"><img src="img/28-2.jpg" alt="LEGO Speed Champions Red Bull Racing RB20" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>LEGO Speed Champions Red Bull Racing RB20</h3>
-        <p class="desc">Модель боліда Формули-1 Red Bull Racing довжиною 20 см з мініфігуркою пілота. Кабіна відкривається, є аеродинамічне крило й шини Pirelli. Підійде фанатам Формули-1.</p>
+        <p class="desc">Модель боліда Формули-1 Red Bull Racing довжиною 20 см з мініфігуркою пілота. Для фанатів гонок і колекціонерів.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="28"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="28"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="29">
       <div class="media"><div class="slides"><div class="slide"><img src="img/29-1.jpg" alt="Колонка Anker Soundcore Select 4 Go" loading="lazy" decoding="async"></div><div class="slide"><img src="img/29-2.jpg" alt="Колонка Anker Soundcore Select 4 Go" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Колонка Anker Soundcore Select 4 Go</h3>
-        <p class="desc">Легка колонка вагою 265 г з ремінцем, захистом IP67 і басом BassUp. Працює до 20 годин. Підійде для пікніків, поїздок і душу.</p>
+        <p class="desc">Легка колонка на 265 г з ремінцем і потужним басом. Працює до 20 годин і не боїться води, тож згодиться на пікніку.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="29"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="29"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="30">
       <div class="media"><div class="slides"><div class="slide"><img src="img/30-1.jpg" alt="Розумні ваги Tefal Goodvibes Life+" loading="lazy" decoding="async"></div><div class="slide"><img src="img/30-2.jpg" alt="Розумні ваги Tefal Goodvibes Life+" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Розумні ваги Tefal Goodvibes Life+</h3>
-        <p class="desc">Підлогові ваги, які вимірюють 15 показників: відсоток жиру, м&#x27;язову масу, вісцеральний жир та інші. Дані передаються в застосунок через Bluetooth. Підійдуть тим, хто стежить за здоров&#x27;ям.</p>
+        <p class="desc">Розумні ваги, що вимірюють 15 показників: жир, мʼязи, воду та інші. Дані передаються в застосунок на телефоні.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="30"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="30"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="31">
       <div class="media"><div class="slides"><div class="slide"><img src="img/31-1.jpg" alt="Apple AirTag (нове покоління)" loading="lazy" decoding="async"></div><div class="slide"><img src="img/31-2.jpg" alt="Apple AirTag (нове покоління)" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Apple AirTag (нове покоління)</h3>
-        <p class="desc">Маленька мітка, яка допомагає знайти ключі, гаманець чи сумку через застосунок «Локатор» на iPhone. Нова версія точніше показує напрямок і має гучніший сигнал. Підійде власникам iPhone.</p>
+        <p class="desc">Мітка, яка допомагає знайти ключі, гаманець чи сумку через «Локатор» на iPhone. Нова версія з гучнішим сигналом.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="31"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="31"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="32">
       <div class="media"><div class="slides"><div class="slide"><img src="img/32-1.jpg" alt="Повербанк Anker 20000 мА·год 87 Вт" loading="lazy" decoding="async"></div><div class="slide"><img src="img/32-2.jpg" alt="Повербанк Anker 20000 мА·год 87 Вт" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Повербанк Anker 20000 мА·год 87 Вт</h3>
-        <p class="desc">Потужний павербанк з вбудованим кабелем USB-C, який заряджає навіть ноутбук. Можна заряджати три пристрої одночасно. Підійде для роботи, подорожей і відключень світла.</p>
+        <p class="desc">Павербанк з вбудованим кабелем USB-C, що заряджає навіть ноутбук. Можна заряджати три пристрої одночасно.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="32"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="32"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="33">
       <div class="media"><div class="slides"><div class="slide"><img src="img/33-1.jpg" alt="Навушники JBL Tune 510BT" loading="lazy" decoding="async"></div><div class="slide"><img src="img/33-2.jpg" alt="Навушники JBL Tune 510BT" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Навушники JBL Tune 510BT</h3>
-        <p class="desc">Легкі бездротові навушники з басом JBL, які складаються і поміщаються в сумку. Підійдуть для щоденного використання.</p>
+        <p class="desc">Легкі бездротові навушники з басом JBL. Складаються і поміщаються в сумку, зручні на кожен день.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="33"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="33"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="34">
       <div class="media"><div class="slides"><div class="slide"><img src="img/34-1.jpg" alt="Повербанк Redmi 20000 мА·год" loading="lazy" decoding="async"></div><div class="slide"><img src="img/34-2.jpg" alt="Повербанк Redmi 20000 мА·год" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Повербанк Redmi 20000 мА·год</h3>
-        <p class="desc">Місткий павербанк з двома USB-портами, заряджає два пристрої одночасно. Корпус стійкий до подряпин. Підійде для поїздок і відключень світла.</p>
+        <p class="desc">Місткий павербанк з двома USB-портами, заряджає два пристрої одночасно. Корпус стійкий до подряпин.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="34"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="34"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="35">
       <div class="media"><div class="slides"><div class="slide"><img src="img/35-1.jpg" alt="Гриль Tefal Inicio" loading="lazy" decoding="async"></div><div class="slide"><img src="img/35-2.jpg" alt="Гриль Tefal Inicio" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Гриль Tefal Inicio</h3>
-        <p class="desc">Електрогриль 2 в 1: для м&#x27;яса, овочів і паніні. Готує одразу 4–6 порцій, пластини з антипригарним покриттям легко мити. Зберігати можна вертикально, займає мало місця.</p>
+        <p class="desc">Електрогриль для мʼяса, овочів і паніні на 4–6 порцій. Пластини з антипригарним покриттям легко мити.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="35"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="35"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="36">
       <div class="media"><div class="slides"><div class="slide"><img src="img/36-1.jpg" alt="Настільна гра Catan" loading="lazy" decoding="async"></div><div class="slide"><img src="img/36-2.jpg" alt="Настільна гра Catan" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Настільна гра Catan</h3>
-        <p class="desc">Класична стратегічна гра: будуєте дороги й міста на острові та торгуєте ресурсами з іншими гравцями. Поле щоразу складається по-новому, тож кожна партія інша. Для 3–4 гравців.</p>
+        <p class="desc">Класична стратегія: будуєте дороги й міста та торгуєте ресурсами. Поле щоразу нове, для 3–4 гравців.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="36"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="36"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="37">
       <div class="media"><div class="slides"><div class="slide"><img src="img/37-1.jpg" alt="Миша Logitech POP Mouse" loading="lazy" decoding="async"></div><div class="slide"><img src="img/37-2.jpg" alt="Миша Logitech POP Mouse" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Миша Logitech POP Mouse</h3>
-        <p class="desc">Бездротова Bluetooth-миша, яка швидко підключається до ноутбука чи планшета. Працює до 12 місяців від однієї батарейки. Яскравий рожевий колір.</p>
+        <p class="desc">Тиха бездротова миша, що швидко підключається до ноутбука чи планшета. До 12 місяців від однієї батарейки.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="37"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="37"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="38">
       <div class="media"><div class="slides"><div class="slide"><img src="img/38-1.jpg" alt="Повербанк Samsung 20000 мА·год 45 Вт" loading="lazy" decoding="async"></div><div class="slide"><img src="img/38-2.jpg" alt="Повербанк Samsung 20000 мА·год 45 Вт" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Повербанк Samsung 20000 мА·год 45 Вт</h3>
-        <p class="desc">Павербанк зі швидкою зарядкою 45 Вт і трьома портами USB-C. Заряджає телефон, планшет і навіть деякі ноутбуки. Підійде для поїздок і відключень світла.</p>
+        <p class="desc">Павербанк зі швидкою зарядкою 45 Вт і трьома портами USB-C. Заряджає телефон, планшет і деякі ноутбуки.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="38"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="38"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="39">
       <div class="media"><div class="slides"><div class="slide"><img src="img/39-1.jpg" alt="Зарядний пристрій Anker GaN 100 Вт" loading="lazy" decoding="async"></div></div></div>
       <div class="body">
         <h3>Зарядний пристрій Anker GaN 100 Вт</h3>
-        <p class="desc">Компактна зарядка на 100 Вт з трьома портами, якою можна одночасно заряджати ноутбук, телефон і навушники. Має дисплей, що показує потужність заряджання. Замінить кілька блоків живлення.</p>
+        <p class="desc">Компактна зарядка на 100 Вт з трьома портами і дисплеєм. Одночасно заряджає ноутбук, телефон і навушники.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="39"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="39"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
     <article class="card" data-id="40">
       <div class="media"><div class="slides"><div class="slide"><img src="img/40-1.jpg" alt="Настільна гра Ticket to Ride: Європа" loading="lazy" decoding="async"></div><div class="slide"><img src="img/40-2.jpg" alt="Настільна гра Ticket to Ride: Європа" loading="lazy" decoding="async"></div></div><div class="dots" aria-hidden="true"><i class=on></i><i></i></div></div>
       <div class="body">
         <h3>Настільна гра Ticket to Ride: Європа</h3>
-        <p class="desc">Гра, у якій будуєте залізничні маршрути між містами Європи. Правила прості, але є простір для стратегії: тунелі, пороми й станції. Підійде для вечорів з родиною чи друзями.</p>
+        <p class="desc">Гра, у якій будуєте залізничні маршрути між містами Європи. Прості правила і простір для стратегії.</p>
         <div class="adm"></div>
-        <button class="choose" type="button" data-id="40"><span>Обрати</span><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="choose" type="button" data-id="40"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
       </div>
     </article>
   </div>
@@ -649,12 +630,11 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
 
   /* відлік до Нового року */
   (function () {
-    var box = $('#countdown'), now = new Date(), ny = new Date(2027, 0, 1);
-    var d = Math.ceil((ny - now) / 864e5);
-    if (d <= 0) { $('small', box).textContent = ''; $('b', box).textContent = 'З Новим'; $('span', box).textContent = 'роком!'; return; }
+    var d = Math.ceil((new Date(2027, 0, 1) - new Date()) / 864e5);
+    if (d <= 0) return;
     var n10 = d % 10, n100 = d % 100;
     var w = n10 === 1 && n100 !== 11 ? 'день' : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? 'дні' : 'днів';
-    $('b', box).textContent = d; $('span', box).textContent = w;
+    $('#countdown').textContent = 'До Нового року ' + d + ' ' + w + '.';
   })();
 
   /* точки під фото на смартфоні */
