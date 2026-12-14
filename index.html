@@ -1216,7 +1216,8 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
       if (i >= 0) favs.splice(i, 1); else { favs.push(id); flyHeart(this); }
       try { localStorage.setItem(FKEY, JSON.stringify(favs)); } catch (e) {}
       showFavs();
-      sendFav(id, i < 0);
+      var chosen = typeof cart !== 'undefined' && (inCart(id, 'self') || inCart(id, 'kid'));
+      if (!chosen) sendFav(id, i < 0);
     });
   });
 
@@ -1336,6 +1337,8 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
       }
     }
     saveCart(); render();
+    var picked = inCart(id, as);
+    if (favs.indexOf(id) < 0) sendFav(id, picked);
     var bar = $('#cartbar'); bar.classList.remove('bump'); void bar.offsetWidth; bar.classList.add('bump');
   }
   function kidsWord(n) { return n === 1 ? 'дитині' : 'дітям'; }
