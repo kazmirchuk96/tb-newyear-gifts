@@ -50,6 +50,7 @@ h1 span { color: var(--mint); }
 @keyframes swing { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
 @media (prefers-reduced-motion: reduce) { .bauble { animation: none; } }
 @media (min-width: 901px) { .hero-top { padding-right: 280px; } }
+@media (max-width: 600px) { .deco { display: none; } }
 @media (max-width: 349px) { .bauble { display: none !important; } .hero-top { padding-top: 24px !important; } }
 .belt-wrap { overflow: hidden; padding-bottom: 40px; }
 .belt { display: flex; gap: 14px; width: max-content; animation: belt 60s linear infinite; }
@@ -171,11 +172,13 @@ body.has-cart .foot { margin-bottom: 96px; }
 .nav.prev svg { transform: scaleX(-1); }
 .nav:hover { background: var(--bg); }
 /* новорічна прикраса в кутку фото при наведенні */
-.deco { position: absolute; top: 0; left: 16px; z-index: 2; width: 52px; height: 65px; pointer-events: none; opacity: 0;
+.deco { position: absolute; top: 0; left: 2%; z-index: 2; width: 16%; height: auto; aspect-ratio: 4 / 5; pointer-events: none; opacity: 0;
   transform: translateY(-16px) rotate(-8deg); transform-origin: 50% 0; transition: opacity .2s ease, transform .5s cubic-bezier(.3,1.5,.5,1); }
-.deco-bottom { top: auto; left: auto; bottom: 8px; right: 14px; transform: translateY(10px) scale(.85); transform-origin: 50% 100%; }
+.deco-bottom { top: auto; left: auto; bottom: 3%; right: 2%; transform: translateY(10px) scale(.85); transform-origin: 50% 100%; }
 .deco svg { display: block; width: 100%; height: 100%; }
 @media (hover: hover) and (pointer: fine) {
+  /* бічні поля фото ширші за прикрасу (2% + 16% < 19%), тож вона ніколи не заходить на подарунок */
+  .slide img { padding: 7% 19% 9%; }
   .media:hover .deco { opacity: 1; transform: none; }
   .media:hover .nav { opacity: 1; }
 }
