@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
   <rect x="70" y="120" width="260" height="170" rx="14" fill="#183f30"/>
   <g transform="rotate(-8 200 160)">
-    <rect x="96" y="70" width="208" height="130" rx="12" fill="#9fd0b0"/>
+    <rect x="96" y="70" width="208" height="130" rx="12" fill="#7fe3b8"/>
     <rect x="108" y="82" width="184" height="106" rx="8" fill="none" stroke="#183f30" stroke-opacity=".25" stroke-width="2"/>
     <text x="200" y="146" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-weight="800" font-size="46" fill="#183f30">1500 ₴</text>
   </g>
