@@ -139,6 +139,7 @@ body.has-cart .foot { margin-bottom: 96px; }
 .more-link { align-self: flex-start; margin: -10px 0 16px; padding: 0; border: 0; background: none; color: var(--pine); font-size: 15px; font-weight: 600;
   text-decoration: underline; text-decoration-color: rgba(24,63,48,.3); text-underline-offset: 4px; }
 .more-link:hover { text-decoration-color: currentColor; }
+.more-link.no-specs { display: none; }
 .colors { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 0 16px; }
 .cname { font-size: 14px; color: var(--muted); white-space: nowrap; }
 .cname b { color: var(--ink); font-weight: 600; }
@@ -397,13 +398,16 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   .head p { text-align: left; }
   .grid { grid-template-columns: 1fr; gap: 10px; padding-bottom: 40px; }
   .card { border-radius: 20px; }
-  .media { aspect-ratio: 4 / 3; }
-  .slide img { padding: 7%; }
   .dots { bottom: 12px; }
-  .body { padding: 6px 18px 20px; }
-  .body h3 { margin-bottom: 8px; font-size: 22px; line-height: 1.25; font-weight: 700; }
-  .desc { font-size: 15px; margin-bottom: 18px; }
-  .choose { height: 50px; font-size: 16px; }
+  .media { aspect-ratio: 16 / 9; }
+  .slide img { padding: 5% 18%; }
+  .body { padding: 4px 16px 16px; }
+  .body h3 { margin-bottom: 6px; font-size: 19px; line-height: 1.25; font-weight: 700; }
+  .desc { font-size: 15px; margin-bottom: 8px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+  .more-link, .more-link.no-specs { display: inline-block; margin: 0 0 12px; }
+  .more-link[data-colors]::after { content: " · " attr(data-colors); color: var(--muted); font-weight: 400; text-decoration: none; display: inline-block; white-space: pre; }
+  .card .colors { display: none; }
+  .choose { height: 46px; font-size: 16px; }
   .foot { grid-template-columns: 1fr; margin: 0 auto 24px; border-radius: 24px; }
   .foot-text { padding: 32px 24px 0; }
   .foot p { font-size: 16px; }
@@ -466,7 +470,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Колонка JBL Clip 5</h3>
         <p class="likes" hidden></p>
         <p class="desc">Маленька колонка з гучним звуком і карабіном, яку можна причепити до рюкзака чи сумки. Працює до 12 годин і не боїться води й пилу (IP67). Згодиться вдома, у дорозі й на прогулянці.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="6 кольорів">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Чорний</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#000000" aria-label="Чорний" title="Чорний"></button><button class="sw" type="button" data-k="1" style="--c:#556B2F" aria-label="Камуфляж" title="Камуфляж"></button><button class="sw" type="button" data-k="2" style="--c:#FFC0CB" aria-label="Рожевий" title="Рожевий"></button><button class="sw" type="button" data-k="3" style="--c:#800080" aria-label="Фіолетовий" title="Фіолетовий"></button><button class="sw" type="button" data-k="4" style="--c:#3765c3" aria-label="Синій" title="Синій"></button><button class="sw" type="button" data-k="5" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="1"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -502,7 +506,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Колонка Xiaomi Sound Outdoor</h3>
         <p class="likes" hidden></p>
         <p class="desc">Портативна колонка потужністю 30 Вт з глибоким басом. Працює до 12 годин і не боїться дощу (IP67). Дві такі колонки можна обʼєднати в стереопару, щоб звук був ще обʼємнішим.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="4 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Чорний</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#000000" aria-label="Чорний" title="Чорний"></button><button class="sw" type="button" data-k="1" style="--c:#FF0000" aria-label="Червоний" title="Червоний"></button><button class="sw" type="button" data-k="2" style="--c:#446287" aria-label="Синій" title="Синій"></button><button class="sw" type="button" data-k="3" style="--c:#008000" aria-label="Зелений" title="Зелений"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="14"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -514,7 +518,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Колонка Anker Soundcore Select 4 Go</h3>
         <p class="likes" hidden></p>
         <p class="desc">Легка колонка вагою 265 г з ремінцем і потужним басом BassUp. Працює до 20 годин без підзарядки і має захист IP67, тож не боїться води. Згодиться для пікніків, поїздок і душу.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="3 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Чорний</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#000000" aria-label="Чорний" title="Чорний"></button><button class="sw" type="button" data-k="1" style="--c:#FFDC73" aria-label="Золотистий" title="Золотистий"></button><button class="sw" type="button" data-k="2" style="--c:#D5E9DA" aria-label="Світло-зелений" title="Світло-зелений"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="29"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -526,7 +530,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Навушники JBL Tune 720BT</h3>
         <p class="likes" hidden></p>
         <p class="desc">Бездротові накладні навушники з фірмовим басом JBL. Легкі, складаються, тож їх зручно брати із собою, а звук можна налаштувати в застосунку. Підійдуть для музики, дороги й дзвінків.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="2 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Чорний</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#000000" aria-label="Чорний" title="Чорний"></button><button class="sw" type="button" data-k="1" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="3"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -538,7 +542,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Навушники JBL Tune 670NC</h3>
         <p class="likes" hidden></p>
         <p class="desc">Накладні навушники з активним шумозаглушенням: зайвий шум можна вимкнути або, навпаки, чути все довкола. Фірмовий бас JBL і керування через застосунок. Для роботи, навчання й дороги.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="2 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Білий</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button><button class="sw" type="button" data-k="1" style="--c:#000000" aria-label="Чорний" title="Чорний"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="15"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -550,7 +554,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Навушники JBL Tune 680NC</h3>
         <p class="likes" hidden></p>
         <p class="desc">Повнорозмірні бездротові навушники з шумозаглушенням і обʼємним звуком, а з кабелем вони підтримують Hi-Res. Підійдуть тим, хто багато слухає музику чи довго працює в навушниках.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="4 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Чорний</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#000000" aria-label="Чорний" title="Чорний"></button><button class="sw" type="button" data-k="1" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button><button class="sw" type="button" data-k="2" style="--c:#F5F5DC" aria-label="Бежевий" title="Бежевий"></button><button class="sw" type="button" data-k="3" style="--c:#0000FF" aria-label="Синій" title="Синій"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="16"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -562,7 +566,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Навушники JBL Tune 730BT</h3>
         <p class="likes" hidden></p>
         <p class="desc">Легкі бездротові навушники з мʼякими амбушурами, в яких зручно довго. Працюють до 76 годин без підзарядки, 40-мм динаміки дають насичений бас. Для музики, подкастів і тренувань.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="4 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Чорний</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#000000" aria-label="Чорний" title="Чорний"></button><button class="sw" type="button" data-k="1" style="--c:#0000FF" aria-label="Синій" title="Синій"></button><button class="sw" type="button" data-k="2" style="--c:#F5F5DC" aria-label="Бежевий" title="Бежевий"></button><button class="sw" type="button" data-k="3" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="17"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -586,7 +590,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Навушники JBL Tune 510BT</h3>
         <p class="likes" hidden></p>
         <p class="desc">Легкі бездротові навушники з фірмовим басом JBL. Складаються і поміщаються в сумку, тож їх зручно брати із собою щодня. Підійдуть для музики, подкастів і розмов телефоном.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="2 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Білий</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button><button class="sw" type="button" data-k="1" style="--c:#000000" aria-label="Чорний" title="Чорний"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="33"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -658,7 +662,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Геймпад Sony DualSense для PS5</h3>
         <p class="likes" hidden></p>
         <p class="desc">Оригінальний бездротовий контролер для PlayStation 5 з тактильною віддачею й адаптивними тригерами. Має вбудований мікрофон і розʼєм для гарнітури. Підійде для гри на PS5 або компʼютері.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="8 кольорів">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Чорний</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#000000" aria-label="Чорний" title="Чорний"></button><button class="sw" type="button" data-k="1" style="--c:#EBEBEB" aria-label="Перламутровий" title="Перламутровий"></button><button class="sw" type="button" data-k="2" style="--c:#FFC0CB" aria-label="Рожевий" title="Рожевий"></button><button class="sw" type="button" data-k="3" style="--c:#00C3FF" aria-label="Блакитний" title="Блакитний"></button><button class="sw" type="button" data-k="4" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button><button class="sw" type="button" data-k="5" style="--c:#E30B5C" aria-label="Червоний" title="Червоний"></button><button class="sw" type="button" data-k="6" style="--c:#800080" aria-label="Фіолетовий" title="Фіолетовий"></button><button class="sw" type="button" data-k="7" style="--c:#C3B091" aria-label="Сірий камуфляж" title="Сірий камуфляж"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="19"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -670,7 +674,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Клавіатура Logitech Pebble Keys 2 K380s</h3>
         <p class="likes" hidden></p>
         <p class="desc">Тонка й тиха Bluetooth-клавіатура, яка підключається до трьох пристроїв і перемикається між ними однією кнопкою. Працює з ноутбуком, планшетом і телефоном, зручна вдома й у дорозі.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="2 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Графітовий</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#5C5C5C" aria-label="Графітовий" title="Графітовий"></button><button class="sw" type="button" data-k="1" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="4"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -682,7 +686,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>Миша Logitech POP Mouse</h3>
         <p class="likes" hidden></p>
         <p class="desc">Тиха бездротова Bluetooth-миша, яка швидко підключається до ноутбука чи планшета. Працює до 12 місяців від однієї батарейки. Компактна й легка, тож легко поміщається в сумку чи кишеню.</p>
-        <button class="more-link" type="button">Детальніше</button>
+        <button class="more-link" type="button" data-colors="4 кольори">Детальніше</button>
         <div class="colors"><span class="cname">Колір: <b>Рожевий</b></span><div class="sws"><button class="sw on" type="button" data-k="0" style="--c:#FFC0CB" aria-label="Рожевий" title="Рожевий"></button><button class="sw" type="button" data-k="1" style="--c:#5C5C5C" aria-label="Графітовий" title="Графітовий"></button><button class="sw" type="button" data-k="2" style="--c:#FFFFFF" aria-label="Білий" title="Білий"></button><button class="sw" type="button" data-k="3" style="--c:#E6DEF0" aria-label="Бузковий" title="Бузковий"></button></div></div>
         <div class="adm"></div>
         <button class="choose" type="button" data-id="37"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -886,7 +890,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>2500 грн собі</h3>
         <p class="likes" hidden></p>
         <p class="desc">Якщо жоден подарунок не підходить або ти за кордоном, обери гроші. Надішлемо 2500 грн на картку українського банку або криптогаманець, а подарунок купиш сам.</p>
-        
+        <button class="more-link no-specs" type="button">Детальніше</button>
         
         <div class="adm"></div>
         <button class="choose" type="button" data-id="200"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button>
@@ -1042,7 +1046,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
         <h3>1000 грн для дитини</h3>
         <p class="likes" hidden></p>
         <p class="desc">Якщо серед дитячих подарунків нічого не підійшло, обери гроші. Надішлемо 1000 грн на картку українського банку або криптогаманець, а подарунок купиш разом із дитиною.</p>
-        
+        <button class="more-link no-specs" type="button">Детальніше</button>
         
         <div class="adm"></div>
         <button class="choose" type="button" data-id="201"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати для дитини</span></button>
