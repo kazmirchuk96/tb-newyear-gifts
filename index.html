@@ -199,7 +199,7 @@ body.has-cart .foot { margin-bottom: 96px; }
 .card.is-picked { box-shadow: inset 0 0 0 2px var(--green); }
 
 .kids-cta { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; margin: -24px 0 72px; padding: 24px 28px; border-radius: 24px; background: var(--pine); color: var(--cream); }
-.grid[data-view="kid"] ~ .kids-cta, .grid[data-view="fav"] ~ .kids-cta, body.done .kids-cta { display: none; }
+.grid[data-view="kid"] ~ #kids-cta, .grid[data-view="fav"] ~ .kids-cta, .grid[data-view="adult"] ~ #self-cta, body.done .kids-cta { display: none; }
 .kc-pics { display: flex; }
 .kc-pics img { width: 88px; height: 88px; object-fit: contain; padding: 8px; border-radius: 18px; background: #fff; border: 3px solid var(--pine); }
 .kc-pics img + img { margin-left: -18px; }
@@ -1062,6 +1062,11 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     <div class="kc-text"><h2>Подарунки для дітей</h2><p>Окремий каталог для дітей від народження до 12 років. Обери подарунок кожній дитині разом зі своїм.</p></div>
     <button class="kc-go" type="button" data-to-kids>Дивитися дитячі подарунки</button>
   </section>
+  <section class="kids-cta self-cta" id="self-cta">
+    <div class="kc-pics" aria-hidden="true"><img src="img/15-1.jpg" alt=""><img src="img/23-1.jpg" alt=""><img src="img/1-1.jpg" alt=""></div>
+    <div class="kc-text"><h2>Подарунки для себе</h2><p>Не забудь обрати подарунок і собі: техніка, навушники, LEGO, настільні ігри та інше. Оформиш усе однією заявкою.</p></div>
+    <button class="kc-go" type="button" data-to-self>Дивитися подарунки для себе</button>
+  </section>
   <p class="fav-empty" id="fav-empty" hidden><b>Тут поки порожньо</b>Натисни сердечко на фото подарунка, щоб зберегти його сюди й порівняти з іншими.</p>
 </main>
 <footer class="foot wrap">
@@ -1361,6 +1366,11 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     window.scrollTo({ top: top, behavior: 'smooth' });
   }
   document.addEventListener('click', function (ev) { if (ev.target.closest('[data-to-kids]')) { ev.preventDefault(); toKids(); } });
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.closest('[data-to-self]')) return;
+    ev.preventDefault(); view = 'adult'; showFavs(); render();
+    window.scrollTo({ top: $('.tabs').getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' });
+  });
   showFavs();
 
 
