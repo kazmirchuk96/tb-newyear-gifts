@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect x="70" y="120" width="260" height="170" rx="14" fill="#183f30"/>
+  <g transform="rotate(-8 200 160)">
+    <rect x="96" y="70" width="208" height="130" rx="12" fill="#f6b90f"/>
+    <rect x="108" y="82" width="184" height="106" rx="8" fill="none" stroke="#183f30" stroke-opacity=".25" stroke-width="2"/>
+    <text x="200" y="146" text-anchor="middle" font-family="Onest, Arial, sans-serif" font-weight="800" font-size="46" fill="#183f30">1500 ₴</text>
+  </g>
+  <path d="M70 160 200 236 330 160V276a14 14 0 0 1-14 14H84a14 14 0 0 1-14-14z" fill="#235a43"/>
+  <path d="M70 290 175 214M330 290 225 214" stroke="#183f30" stroke-width="3"/>
+  <rect x="182" y="198" width="36" height="36" rx="18" fill="#c8202a"/>
+  <path d="M200 206v20M190 216h20" stroke="#f1e6d2" stroke-width="3" stroke-linecap="round"/>
+  <rect x="80" y="316" width="240" height="4" rx="2" fill="#e6dfd2"/>
+</svg>
