@@ -38,7 +38,8 @@ button { cursor: pointer; }
 .hero-top { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px 40px; padding: 48px 48px 36px; }
 h1 { margin: 0; font-size: clamp(44px, 5.6vw, 84px); line-height: .98; font-weight: 800; letter-spacing: -.035em; }
 h1 span { color: var(--mint); }
-.hero-sub { max-width: 560px; margin: 20px 0 0; font-size: 18px; line-height: 1.5; color: rgba(248,241,230,.8); }
+.hero-lead { max-width: 560px; margin: 20px 0 0; font-size: 22px; line-height: 1.35; font-weight: 600; color: var(--cream); }
+.hero-sub { max-width: 520px; margin: 10px 0 0; font-size: 16px; line-height: 1.5; color: rgba(248,241,230,.7); }
 .hero { position: relative; }
 @keyframes swing { 0%, 100% { transform: rotate(3deg); } 50% { transform: rotate(-3deg); } }
 @media (max-width: 600px) { .deco { display: none; } }
@@ -365,7 +366,8 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: none; height: 40px; padding: 0 13px; gap: 6px; font-size: 15px; }
   .tab .tl { display: none; }
-  .hero-sub { font-size: 16px; margin-top: 14px; }
+  .hero-lead { font-size: 19px; margin-top: 14px; }
+  .hero-sub { font-size: 15px; margin-top: 8px; }
   .hero-top { padding: 30px 92px 26px 22px; }
   .tag { top: 30px; right: 18px; width: 66px; padding: 16px 4px 9px; border-radius: 8px 8px 12px 12px; transform: rotate(6deg); transform-origin: 50% 0; }
   .tag::before { top: 6px; width: 7px; height: 7px; margin-left: -3.5px; }
@@ -429,7 +431,8 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
       <div class="hero-top">
         <div>
           <h1>Новорічні<br>подарунки <span>2027</span></h1>
-          <p class="hero-sub">Обери подарунок собі та своїм дітям. Товари доставимо Новою поштою. Якщо нічого не сподобається або ти не в Україні, можна обрати грошовий подарунок.</p>
+          <p class="hero-lead">Обери подарунок собі та своїм дітям</p>
+          <p class="hero-sub">Доставимо Новою поштою. Якщо ти не в Україні або нічого не сподобається, обери грошовий подарунок</p>
         </div>
       </div>
     </div>
