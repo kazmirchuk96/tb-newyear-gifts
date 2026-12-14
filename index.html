@@ -1487,7 +1487,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     var note = $('#picked-note');
     note.hidden = !done;
     if (done) $('b', note).textContent = saved.items.map(function (it) {
-      return (byId[it.id] ? byId[it.id].name : '') + (it.kidName ? ' (' + it.kidName + ')' : '');
+      return (byId[it.id] ? byId[it.id].name : '') + (it.recipient === 'kid' ? ' (дитині)' : '');
     }).join('; ');
     var n = (cart.self ? 1 : 0) + cart.kids.length, bar = $('#cartbar');
     bar.hidden = done || !n;
@@ -1625,9 +1625,8 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     var list = cartItems();
     if (!list.length) { dlg.close(); return; }
     $('#items').innerHTML = list.map(function (it) {
-      var g = byId[it.id], who = it.recipient === 'kid' ? 'Дитині' : 'Собі';
-      var kid = it.recipient === 'kid' ? '<div class="it-kid"><label class="field"><span>Імʼя дитини</span><input form="order-form" data-rule="kidName" data-kid="' + it.k + '" data-f="name" value="' + esc(it.name || '') + '" autocomplete="off"><em class="err"></em></label>' +
-        '<label class="field"><span>Вік</span><input form="order-form" data-rule="kidAge" data-kid="' + it.k + '" data-f="age" inputmode="numeric" maxlength="2" value="' + esc(it.age || '') + '" autocomplete="off"><em class="err"></em></label></div>' : '';
+      var g = byId[it.id], who = it.recipient === 'kid' ? (cart.kids.length > 1 ? 'Дитина ' + (it.k + 1) : 'Дитині') : 'Собі';
+      var kid = '';  /* імʼя й вік дітей не питаємо (рішення Іллі) */
       return '<div class="it"><div class="it-img"><img src="' + esc(imgOf(it)) + '" alt=""></div><div class="it-t"><b>' + esc(g.name) + '</b><small>' + who + (it.color ? ' · ' + esc(it.color.toLowerCase()) : '') + '</small></div>' +
         '<button class="it-x" type="button" aria-label="Прибрати" data-x="' + (it.recipient === 'kid' ? it.k : 'self') + '">×</button>' + kid + '</div>';
     }).join('');
@@ -1707,7 +1706,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     }
     var list = cartItems();
     var hasItem = list.some(function (it) { return !isMoney(it.id); }), hasMoney = list.some(function (it) { return isMoney(it.id); });
-    var p = { items: list.map(function (it) { return { giftId: it.id, color: it.color || '', recipient: it.recipient, kidName: (it.name || '').trim(), kidAge: (it.age || '').trim() }; }),
+    var p = { items: list.map(function (it) { return { giftId: it.id, color: it.color || '', recipient: it.recipient }; }),
       fullName: form.fullName.value.trim(), phone: hasItem ? form.phone.value : '',
       city: hasItem ? form.city.value.trim() : '', branch: hasItem ? form.branch.value.trim() : '',
       otherRecipient: hasItem && on, recipientName: hasItem && on ? form.recipientName.value.trim() : '', recipientPhone: hasItem && on ? form.recipientPhone.value : '',
@@ -1718,12 +1717,12 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     api({ action: 'order', payload: p })
       .then(function (r) {
         if (!r || !r.ok || !r.orderNo) { var x = new Error((r && r.error) || 'Не вдалося зберегти вибір. Спробуй ще раз.'); x.server = true; throw x; }
-        saved = { items: p.items.map(function (it) { return { id: it.giftId, color: it.color, recipient: it.recipient, kidName: it.kidName }; }),
+        saved = { items: p.items.map(function (it) { return { id: it.giftId, color: it.color, recipient: it.recipient }; }),
           orderNo: r.orderNo, fullName: p.fullName, phone: p.phone, city: p.city, branch: p.branch, cityRef: np.city, branchRef: np.branch,
           otherRecipient: p.otherRecipient, recipientName: p.recipientName, recipientPhone: p.recipientPhone };
         try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
         $('.done-list', dlg).innerHTML = saved.items.map(function (it) {
-          return '<li>' + esc(byId[it.id].name) + (it.color ? ', ' + esc(it.color.toLowerCase()) : '') + '<small>' + (it.recipient === 'kid' ? 'Дитина: ' + esc(it.kidName) : 'Для тебе') + '</small></li>';
+          return '<li>' + esc(byId[it.id].name) + (it.color ? ', ' + esc(it.color.toLowerCase()) : '') + '<small>' + (it.recipient === 'kid' ? 'Для дитини' : 'Для тебе') + '</small></li>';
         }).join('');
         var to = [];
         if (hasItem) to.push('Надішлемо Новою поштою: ' + p.city + ', ' + p.branch + '.');
