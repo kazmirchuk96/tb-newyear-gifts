@@ -447,7 +447,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   </section>
 
   <div class="head">
-    <h2>Подарунки</h2>
+    <h2 id="cat-h">Подарунки для себе</h2>
   </div>
   <div class="tabs" role="group" aria-label="Показати">
     <button class="tab" type="button" data-view="adult" aria-pressed="true">Для себе <b>37</b></button>
@@ -1265,6 +1265,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     });
     $('#fav-n').textContent = favs.length;
     grid.dataset.view = view;
+    $('#cat-h').textContent = { adult: 'Подарунки для себе', kid: 'Подарунки для дітей', fav: 'Збережені подарунки' }[view];
     $('#fav-empty').hidden = !(view === 'fav' && !favs.length);
     tabs.forEach(function (t) { t.setAttribute('aria-pressed', t.dataset.view === view ? 'true' : 'false'); });
   }
