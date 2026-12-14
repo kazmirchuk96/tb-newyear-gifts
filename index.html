@@ -198,6 +198,20 @@ body.has-cart .foot { margin-bottom: 96px; }
 .card.is-picked .choose .ok-ico { display: block; }
 .card.is-picked { box-shadow: inset 0 0 0 2px var(--green); }
 
+.kids-cta { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 28px; margin: -24px 0 72px; padding: 24px 28px; border-radius: 24px; background: var(--pine); color: var(--cream); }
+.grid[data-view="kid"] ~ .kids-cta, .grid[data-view="fav"] ~ .kids-cta, body.done .kids-cta { display: none; }
+.kc-pics { display: flex; }
+.kc-pics img { width: 88px; height: 88px; object-fit: contain; padding: 8px; border-radius: 18px; background: #fff; border: 3px solid var(--pine); }
+.kc-pics img + img { margin-left: -18px; }
+.kc-text h2 { margin: 0; font-size: 26px; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.kc-text p { margin: 8px 0 0; max-width: 520px; color: rgba(241,230,210,.8); font-size: 16px; line-height: 1.45; }
+.kc-go { height: 52px; padding: 0 24px; border: 0; border-radius: 14px; background: var(--green); color: #fff; font: inherit; font-weight: 700; font-size: 16px; cursor: pointer; transition: background .2s; }
+.kc-go:hover { background: var(--green-2); }
+@media (max-width: 900px) { .kids-cta { grid-template-columns: auto 1fr; } .kc-go { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .kids-cta { grid-template-columns: 1fr; gap: 16px; margin: -8px 0 48px; padding: 22px 20px; } .kc-pics img { width: 72px; height: 72px; } .kc-text h2 { font-size: 22px; } .kc-text p { font-size: 15px; } }
+.cb-kid { padding: 0; border: 0; background: none; color: var(--mint); font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.add-kid { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 0; padding: 12px 14px; border-radius: 14px; background: #e3f1e8; color: var(--pine); font-size: 14px; }
+.add-kid button { flex: none; padding: 8px 12px; border: 0; border-radius: 10px; background: var(--pine); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
 .picked-note { margin: -8px 0 20px; padding: 14px 18px; border-radius: 14px; background: #e3f1e8; color: var(--pine); font-size: 15px; }
 .picked-note b { font-weight: 700; }
 .choose[disabled] { background: #e6e1d8; color: #9a958b; cursor: default; }
@@ -1043,6 +1057,11 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
       </div>
     </article>
   </div>
+  <section class="kids-cta" id="kids-cta">
+    <div class="kc-pics" aria-hidden="true"><img src="img/103-1.jpg" alt=""><img src="img/107-1.jpg" alt=""><img src="img/101-1.jpg" alt=""></div>
+    <div class="kc-text"><h2>Подарунки для дітей</h2><p>Окремий каталог для дітей від народження до 12 років. Обери подарунок кожній дитині разом зі своїм.</p></div>
+    <button class="kc-go" type="button" data-to-kids>Дивитися дитячі подарунки</button>
+  </section>
   <p class="fav-empty" id="fav-empty" hidden><b>Тут поки порожньо</b>Натисни сердечко на фото подарунка, щоб зберегти його сюди й порівняти з іншими.</p>
 </main>
 <footer class="foot wrap">
@@ -1335,6 +1354,13 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
   info.addEventListener('click', function (ev) { if (ev.target === info) info.close(); });
   info.addEventListener('close', function () { infoId = null; });
   tabs.forEach(function (t) { t.addEventListener('click', function () { view = t.dataset.view; showFavs(); render(); }); });
+  function toKids() {
+    var d = document.getElementById('dlg'); if (d && d.open) d.close();
+    view = 'kid'; showFavs(); render();
+    var top = $('.tabs').getBoundingClientRect().top + window.scrollY - 16;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+  document.addEventListener('click', function (ev) { if (ev.target.closest('[data-to-kids]')) { ev.preventDefault(); toKids(); } });
   showFavs();
 
 
@@ -1393,11 +1419,13 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
     var n = (cart.self ? 1 : 0) + cart.kids.length, bar = $('#cartbar');
     bar.hidden = done || !n;
     document.body.classList.toggle('has-cart', !bar.hidden);
+    document.body.classList.toggle('done', done);
     if (n) {
       var list = (cart.self ? [cart.self] : []).concat(cart.kids);
       $('.cb-thumbs', bar).innerHTML = list.slice(0, 4).map(function (it) { return '<img src="' + esc(imgOf(it)) + '" alt="">'; }).join('');
       $('.cb-text b', bar).textContent = 'Обрано: ' + n;
-      $('.cb-text span', bar).textContent = [cart.self ? 'собі' : '', cart.kids.length ? cart.kids.length + ' ' + kidsWord(cart.kids.length) : ''].filter(Boolean).join(' і ');
+      var who = [cart.self ? 'собі' : '', cart.kids.length ? cart.kids.length + ' ' + kidsWord(cart.kids.length) : ''].filter(Boolean).join(' і ');
+      $('.cb-text span', bar).innerHTML = esc(who) + (!cart.kids.length && view !== 'kid' ? ' · <button class="cb-kid" type="button" data-to-kids>додати дитині</button>' : '');
     }
     if (infoId) fillInfo();
   }
@@ -1524,6 +1552,7 @@ legend { padding: 0; margin: 0 0 10px; font-size: 13px; color: var(--muted); }
       return '<div class="it"><div class="it-img"><img src="' + esc(imgOf(it)) + '" alt=""></div><div class="it-t"><b>' + esc(g.name) + '</b><small>' + who + (it.color ? ' · ' + esc(it.color.toLowerCase()) : '') + '</small></div>' +
         '<button class="it-x" type="button" aria-label="Прибрати" data-x="' + (it.recipient === 'kid' ? it.k : 'self') + '">×</button>' + kid + '</div>';
     }).join('');
+    if (!cart.kids.length) $('#items').insertAdjacentHTML('beforeend', '<p class="add-kid">Є діти? Обери подарунок і для них.<button type="button" data-to-kids>Дитячі подарунки</button></p>');
     var hasItem = list.some(function (it) { return !isMoney(it.id); }), hasMoney = list.some(function (it) { return isMoney(it.id); });
     $('#sec-np').hidden = !hasItem; $('#sec-pay').hidden = !hasMoney;
     if (hasMoney) $('#pay-h').textContent = 'Куди надіслати ' + String(moneySum()).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' грн';
