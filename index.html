@@ -2466,6 +2466,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     var p = { items: list.map(function (it) { return { giftId: it.id, color: it.color || '', recipient: it.recipient }; }),
       fullName: form.fullName.value.trim(), phone: hasItem ? form.phone.value : '',
       city: hasItem ? form.city.value.trim() : '', branch: hasItem ? form.branch.value.trim() : '',
+      cityRef: hasItem ? np.city : '', branchRef: hasItem ? np.branch : '',
       otherRecipient: hasItem && on, recipientName: hasItem && on ? form.recipientName.value.trim() : '', recipientPhone: hasItem && on ? form.recipientPhone.value : '',
       payout: hasMoney ? { method: payM, card: payM === 'card' ? form.card.value : '', wallet: payM === 'crypto' ? form.wallet.value.trim() : '', network: payM === 'crypto' ? form.network.value : '' } : null,
       website: form.hp_x7.value };
