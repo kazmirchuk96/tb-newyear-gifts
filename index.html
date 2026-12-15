@@ -27,7 +27,10 @@
   --r: 22px;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+/* поки відкрите вікно, сторінка на фоні не гортається (місце смуги прокрутки лишається, тож нічого не стрибає) */
+html:has(dialog[open]) { overflow: hidden; }
+dialog, dialog .pane, dialog .sheet { overscroll-behavior: contain; }
 body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
 img { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
@@ -2389,6 +2392,18 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   $('.cb-go').addEventListener('click', openOrder);
   $$('[data-close]', dlg).forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
   dlg.addEventListener('click', function (ev) { if (ev.target === dlg) dlg.close(); });
+  /* iPhone: дотик поза прокручуваною частиною вікна теж не має гортати фон */
+  [info, dlg].forEach(function (d) {
+    d.addEventListener('touchmove', function (ev) {
+      if (ev.touches.length > 1) return;
+      for (var n = ev.target; n && n.nodeType === 1; n = n.parentElement) {
+        var o = getComputedStyle(n).overflowY;
+        if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 1) return;
+        if (n === d) break;
+      }
+      if (ev.cancelable) ev.preventDefault();
+    }, { passive: false });
+  });
   other.addEventListener('click', function () { setOther(other.getAttribute('aria-checked') !== 'true'); });
   form.card.addEventListener('input', function () { var d = form.card.value.replace(/\D/g, '').slice(0, 16); form.card.value = d.replace(/(\d{4})(?=\d)/g, '$1 '); });
 
