@@ -321,7 +321,19 @@ dialog[open] { animation: pop .3s var(--ease); }
 .sheet { display: grid; grid-template-columns: 1fr 1.15fr; grid-template-rows: 100%; height: min(680px, calc(100vh - 40px)); }
 .preview { display: flex; flex-direction: column; padding: 28px; background: var(--bg); }
 .pimg { position: relative; flex: 1; min-height: 0; border-radius: 18px; background: var(--tile); overflow: hidden; }
+.g-track { position: absolute; inset: 0; display: flex; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; scroll-behavior: smooth; touch-action: pan-x; }
+.g-track::-webkit-scrollbar { display: none; }
+.g-slide { position: relative; flex: 0 0 100%; height: 100%; scroll-snap-align: center; scroll-snap-stop: always; }
 .pimg img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 10%; }
+.pimg .nav { opacity: 1; }  /* у вікні стрілки видно завжди, не лише при наведенні */
+.pimg .nav.prev { left: 12px; } .pimg .nav.next { right: 12px; }
+.g-thumbs { display: flex; justify-content: center; gap: 8px; margin-top: 14px; }
+.g-thumbs button { flex: 0 1 56px; min-width: 0; aspect-ratio: 1; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; cursor: pointer; transition: border-color .2s, box-shadow .2s; }
+.g-thumbs button[aria-current] { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
+.g-thumbs img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pimg .nav[hidden], .g-thumbs[hidden] { display: none; }
+@media (hover: hover) { .g-thumbs button:hover { border-color: var(--green); } }
+@media (prefers-reduced-motion: reduce) { .g-track { scroll-behavior: auto; } }
 .plabel { margin: 18px 0 2px; font-size: 13px; color: var(--muted); }
 .pname { margin: 0; font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -.015em; }
 .pcolor { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
@@ -418,7 +430,9 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   .pimg { flex: none; width: 68px; height: 68px; border-radius: 14px; }
   .info-sheet { display: block; height: min(860px, calc(100dvh - 40px)); overflow-y: auto; }
   .info-sheet .pane { height: auto; overflow: visible; }
-  .info-sheet .preview { padding: 16px 16px 0; background: var(--tile); }
+  .info-sheet .preview { flex-direction: column; align-items: stretch; gap: 0; padding: 16px 16px 0; background: var(--tile); }
+  .g-track { touch-action: auto; }
+  .g-thumbs { margin-top: 10px; }
   #dlg .preview { flex-direction: column; align-items: stretch; gap: 0; padding: 22px 24px 8px; }  /* «Твій вибір» у формі — на всю ширину */
   #dlg .items-h { padding-right: 48px; }
   .info-sheet .pimg { width: 100%; height: 240px; border: 1px solid var(--line); }
@@ -2025,7 +2039,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
   </button>
   <div class="sheet info-sheet">
-    <aside class="preview"><div class="pimg"><img src="data:," alt=""></div></aside>
+    <aside class="preview"><div class="pimg"><div class="g-track"></div><button class="nav prev" type="button" aria-label="Попереднє фото"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button class="nav next" type="button" aria-label="Наступне фото"><svg class="ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4.5-4.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div><div class="g-thumbs"></div></aside>
     <div class="pane">
       <h2 id="info-title" tabindex="-1" autofocus></h2>
       <p class="likes" hidden></p>
@@ -2310,9 +2324,44 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
 
   /* «Детальніше»: опис і характеристики */
   var info = $('#info'), infoId = null, infoItem = null;  /* infoItem — подарунок із «Твій вибір» (cart.self або дитячий), якщо вікно відкрили з форми */
+  /* галерея у вікні: усі фото обраного кольору, стрілки, мініатюри, свайп і клавіші ← → */
+  var gal = $('.g-track', info), galT = $('.g-thumbs', info), galP = $('.nav.prev', info), galN = $('.nav.next', info), galKey = '', galK = 0, galAim = -1;
+  function markPic(k) {
+    galK = k;
+    $$('button', galT).forEach(function (b, i) { if (i === k) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+  }
+  function goPic(k, now) {
+    var n = gal.children.length; k = (k + n) % n;  /* по колу, як на картці */
+    markPic(k); galAim = now ? -1 : k;
+    gal.scrollTo({ left: k * gal.clientWidth, behavior: now ? 'instant' : 'auto' });
+  }
+  function fillPics(list, name) {
+    list = list.filter(function (x, i) { return list.indexOf(x) === i; });
+    if (galKey === list.join()) return;  /* вікно перемалювали, а фото ті самі: місце в галереї не збиваємо */
+    galKey = list.join();
+    gal.innerHTML = list.map(function (x, i) { return '<div class="g-slide"><img src="' + esc(x) + '" alt="' + esc(name) + (i ? ', фото ' + (i + 1) : '') + '" decoding="async"></div>'; }).join('');
+    galT.innerHTML = list.map(function (x, i) { return '<button type="button" aria-label="Фото ' + (i + 1) + ' з ' + list.length + '"><img src="' + esc(x) + '" alt="" decoding="async"></button>'; }).join('');
+    galT.hidden = galP.hidden = galN.hidden = list.length < 2;
+    goPic(0, true);
+  }
+  gal.addEventListener('scroll', function () {
+    if (!gal.clientWidth) return;
+    var k = Math.round(gal.scrollLeft / gal.clientWidth);
+    if (galAim >= 0) { if (Math.abs(gal.scrollLeft - galAim * gal.clientWidth) < 2) galAim = -1; return; }  /* їдемо до вибраного фото: проміжні не підсвічуємо */
+    if (k !== galK) markPic(k);
+  }, { passive: true });
+  ['touchstart', 'wheel'].forEach(function (ev) { gal.addEventListener(ev, function () { galAim = -1; }, { passive: true }); });
+  addEventListener('resize', function () { if (info.open) goPic(galK, true); });
+  galP.addEventListener('click', function () { goPic(galK - 1); });
+  galN.addEventListener('click', function () { goPic(galK + 1); });
+  galT.addEventListener('click', function (ev) { var b = ev.target.closest('button'); if (b) goPic($$('button', galT).indexOf(b)); });
+  info.addEventListener('keydown', function (ev) {
+    if (gal.children.length < 2 || ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') { ev.preventDefault(); goPic(galK + (ev.key === 'ArrowLeft' ? -1 : 1)); }
+  });
   function fillInfo() {
     var g = byId[infoId], c = cardById[infoId], col = colorOf(infoId);
-    var im = $('.pimg img', info); im.src = col ? col.images[0] : g.img; im.alt = g.name;
+    fillPics(col ? col.images : g.images, g.name);
     $('#info-title').textContent = g.name;
     $('.info-desc', info).textContent = g.desc;
     var box = $('.info-colors', info);
@@ -2337,8 +2386,11 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   function openInfo(id, item) {
     infoItem = item || null;
     if (item) byId[id].colors.forEach(function (x, i) { if (x.name === item.color) setColor(id, i, true); });
-    infoId = id; fillInfo();
+    /* відкриваємо на тому фото, яке людина бачила на картці */
+    var cs = $('.slides', cardById[id]), at = !item && cs.clientWidth ? Math.round(cs.scrollLeft / cs.clientWidth) : 0;
+    galKey = ''; infoId = id; fillInfo();
     info.showModal();
+    goPic(at < gal.children.length ? at : 0, true);
     $('.pane', info).scrollTop = 0;
   }
   cards.forEach(function (c) { $$('.name, .sw-more', c).forEach(function (b) { b.addEventListener('click', function () { openInfo(+c.dataset.id); }); }); });
@@ -2694,6 +2746,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   [info, dlg].forEach(function (d) {
     d.addEventListener('touchmove', function (ev) {
       if (ev.touches.length > 1) return;
+      if (ev.target.closest('.g-track') && gal.children.length > 1) return;  /* свайп галереї */
       for (var n = ev.target; n && n.nodeType === 1; n = n.parentElement) {
         var o = getComputedStyle(n).overflowY;
         if ((o === 'auto' || o === 'scroll') && n.scrollHeight > n.clientHeight + 1) return;
