@@ -2758,18 +2758,45 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     cart.kids[+i][ev.target.dataset.f] = ev.target.value; saveCart(); check(ev.target, false);
   });
   $('#items').addEventListener('focusout', function (ev) { if (ev.target.dataset.kid !== undefined && ev.target.value) check(ev.target, true); });
+  /* Чернетка форми: усе введене (крім картки й гаманця) і перемикач «Отримувач — інша людина» лишаються, коли форму закрили,
+     щоб додати подарунок, або оновили сторінку. Живе, поки відкрита вкладка, і стирається після заявки. */
+  var DRKEY = 'tb-gifts-draft', DRF = ['fullName', 'phone', 'city', 'branch', 'recipientName', 'recipientPhone'], otherOn = null, opened = false;
+  function saveDraft() {
+    if (!opened) return;
+    var d = { other: otherOn, np: { city: np.city, cityLabel: np.cityLabel, branch: np.branch, wh: np.wh } };
+    DRF.forEach(function (k) { d[k] = form[k].value; });
+    try { sessionStorage.setItem(DRKEY, JSON.stringify(d)); } catch (e) {}
+  }
+  function loadDraft() {
+    var d = null; try { d = JSON.parse(sessionStorage.getItem(DRKEY) || 'null'); } catch (e) {}
+    if (!d || typeof d !== 'object') return;
+    DRF.forEach(function (k) { if (typeof d[k] === 'string' && d[k] && !form[k].value) form[k].value = d[k]; });
+    if (typeof d.other === 'boolean') otherOn = d.other;
+    if (d.np && d.np.city && form.city.value === d.np.cityLabel) {
+      np.city = d.np.city; np.cityLabel = d.np.cityLabel;
+      if (d.np.branch && form.branch.value === d.branch) { np.branch = d.np.branch; np.wh = d.np.wh; }
+    }
+  }
+  function clearDraft() { opened = false; otherOn = null; try { sessionStorage.removeItem(DRKEY); } catch (e) {} }
+  form.addEventListener('input', saveDraft);
+  dlg.addEventListener('close', saveDraft);
+  addEventListener('pagehide', saveDraft);
+  document.addEventListener('visibilitychange', function () { if (document.hidden) saveDraft(); });
   function openOrder() {
     if (!cartItems().length) return;
+    if (!opened) loadDraft();
     drawItems();
     sheet.classList.remove('ok');
     $('.server-err', dlg).classList.remove('show');
     ['fullName', 'phone', 'city', 'branch', 'recipientName', 'recipientPhone'].forEach(function (k) {
       if (saved[k] && !form[k].value) form[k].value = saved[k];
     });
-    if (saved.cityRef && form.city.value === saved.city) { np.city = saved.cityRef; np.cityLabel = saved.city; }
-    if (saved.branchRef && form.branch.value === saved.branch) np.branch = saved.branchRef;
+    if (saved.cityRef && !np.city && form.city.value === saved.city) { np.city = saved.cityRef; np.cityLabel = saved.city; }
+    if (saved.branchRef && !np.branch && np.city === saved.cityRef && form.branch.value === saved.branch) np.branch = saved.branchRef;
     drawBranch();
-    setOther(!!saved.otherRecipient);
+    if (otherOn === null) otherOn = !!saved.otherRecipient;
+    setOther(otherOn);  /* те, що вибрала людина, а не стан за замовчуванням */
+    opened = true;
     $$('.field', dlg).forEach(function (f) { f.classList.remove('bad'); });
     dlg.showModal();
     $('.pane', dlg).scrollTop = 0; sheet.scrollTop = 0;
@@ -2790,7 +2817,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       if (ev.cancelable) ev.preventDefault();
     }, { passive: false });
   });
-  other.addEventListener('click', function () { setOther(other.getAttribute('aria-checked') !== 'true'); });
+  other.addEventListener('click', function () { otherOn = other.getAttribute('aria-checked') !== 'true'; setOther(otherOn); saveDraft(); });
   form.card.addEventListener('input', function () { var d = form.card.value.replace(/\D/g, '').slice(0, 16); form.card.value = d.replace(/(\d{4})(?=\d)/g, '$1 '); });
 
   function fmtPhone(v) {
@@ -2856,10 +2883,11 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         }).join('');
         var to = [];
         if (hasItem) to.push('Надішлемо Новою поштою: ' + p.city + ', ' + p.branch + '.');
+        if (p.otherRecipient) to.push('Отримувач: ' + p.recipientName + ', ' + p.recipientPhone + '.');
         if (hasMoney) to.push('Гроші: ' + (payM === 'card' ? 'картка •••• ' + p.payout.card.replace(/\D/g, '').slice(-4) : 'гаманець …' + p.payout.wallet.slice(-6)) + '.');
         $('.done-to', dlg).textContent = to.join(' ');
         $('.ord', dlg).textContent = 'Номер заявки ' + r.orderNo + '.';
-        cart = { self: null, kids: [] }; saveCart();
+        cart = { self: null, kids: [] }; saveCart(); clearDraft();
         sheet.classList.add('ok'); sheet.scrollTop = 0;
         render();
         if (admin) loadAdmin();
