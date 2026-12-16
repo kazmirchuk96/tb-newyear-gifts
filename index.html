@@ -405,6 +405,18 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
 .server-err { display: none; margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: #fdeceb; color: var(--red-2); font-size: 14px; }
 .server-err.show { display: block; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+/* «Підтвердити» завжди видно: блок прилипає до низу форми (на телефоні форма звичайна, на весь екран) */
+@media (min-width: 601px) {
+  #dlg .sheet { height: min(820px, calc(100vh - 40px)); }
+  #dlg .sheet:not(.ok) .pane { padding-bottom: 0; scroll-padding-bottom: 130px; }
+  .form-bar { position: sticky; bottom: 0; z-index: 3; padding: 0 0 18px; background: var(--tile); }
+  .form-bar::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 22px; background: linear-gradient(rgba(255,255,255,0), var(--tile)); pointer-events: none; }
+  .form-bar .submit { margin-top: 8px; }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  #dlg .sheet { display: block; height: auto; max-height: calc(100vh - 40px); overflow-y: auto; scroll-padding-bottom: 130px; }
+  #dlg .sheet .pane { height: auto; overflow: visible; }
+}
 .done { display: none; text-align: center; }
 .sheet.ok .form { display: none; }
 .sheet.ok .pane { display: flex; align-items: center; justify-content: center; }
@@ -2094,9 +2106,11 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
           </div>
         </fieldset>
         <input class="hp" name="hp_x7" type="text" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore aria-hidden="true">
-        <button class="submit" type="submit"><i class="spin"></i><span>Підтвердити</span></button>
-        <p class="server-err" role="alert"></p>
-        <p class="fine">Після підтвердження змінити подарунки не вийде.</p>
+        <div class="form-bar">
+          <p class="server-err" role="alert"></p>
+          <button class="submit" type="submit"><i class="spin"></i><span>Підтвердити</span></button>
+          <p class="fine">Після підтвердження змінити подарунки не вийде.</p>
+        </div>
       </form>
       <div class="done" role="status">
         <div class="mark"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.5l4.5 4.5L20 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
@@ -2836,7 +2850,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       .catch(function (e) {
         err.textContent = e.server ? e.message : e instanceof TypeError ? 'Немає звʼязку з сервером. Перевір інтернет і спробуй ще раз.' : 'Не вдалося зберегти вибір. Спробуй ще раз.';
         err.classList.add('show');
-        err.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        err.parentNode.scrollIntoView({ block: 'nearest', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       })
       .then(function () { btn.disabled = false; label.textContent = 'Підтвердити'; });
   });
