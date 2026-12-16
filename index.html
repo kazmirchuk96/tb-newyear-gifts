@@ -370,10 +370,10 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .field { display: block; margin-bottom: 10px; }
 .field[hidden] { display: none; }
-.field > span { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
+.field > span:not(.acw) { display: block; margin: 0 0 6px; font-size: 14px; font-weight: 600; }
 .field input { width: 100%; height: 50px; padding: 0 14px; border-radius: 12px; border: 1px solid var(--line); background: #fff; font-size: 16px;
   transition: border-color .15s, box-shadow .15s; -webkit-appearance: none; appearance: none; }
-.field input::placeholder { color: #a9a7a1; }
+.field input::placeholder { color: #736f67; opacity: 1; font-weight: 400; }  /* контраст 5:1 на білому */
 .field input:hover { border-color: #c9c6be; }
 .field input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 3px rgba(18,18,18,.08); }
 .field.bad input { border-color: var(--red); box-shadow: 0 0 0 3px rgba(215,38,43,.1); }
@@ -2722,6 +2722,8 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     return (cart.self ? [Object.assign({ recipient: 'self' }, cart.self)] : []).concat(cart.kids.map(function (k, i) { return Object.assign({ recipient: 'kid', k: i }, k); }));
   }
   function isMoney(id) { return byId[id] && byId[id].money; }
+  /* суми скрізь однаково: «1000», а пробіл — лише від пʼяти цифр («12 500») */
+  function num(n) { n = String(n); return n.length < 5 ? n : n.replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
   function moneySum() { return cartItems().filter(function (it) { return isMoney(it.id); }).reduce(function (a, it) { return a + (byId[it.id].sum || 0); }, 0); }
   function drawItems() {
     var list = cartItems();
@@ -2737,7 +2739,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     drawBranch();
     $('#sec-np').hidden = !hasItem; $('#sec-pay').hidden = !hasMoney;
     $('#f-phone').hidden = !hasItem;  /* телефон потрібен лише для Нової пошти */
-    if (hasMoney) $('#pay-h').textContent = 'Куди надіслати ' + String(moneySum()).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' грн';
+    if (hasMoney) $('#pay-h').textContent = 'Куди надіслати ' + num(moneySum()) + '\u00a0грн';
     var kids = cart.kids.length;
     $('#dlg-sub').textContent = (cart.self ? 'Подарунок собі' : '') + (cart.self && kids ? ' і ' : '') + (kids ? (kids === 1 ? 'подарунок дитині' : 'подарунки ' + kids + ' дітям') : '') + '. Перевір вибір і заповни дані.';
     $('#dlg-sub').textContent = $('#dlg-sub').textContent.charAt(0).toUpperCase() + $('#dlg-sub').textContent.slice(1);
@@ -2875,7 +2877,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   if (m) { try { localStorage.setItem(AKEY, m[1]); } catch (e) {} history.replaceState(null, '', location.pathname + location.search); }
   try { admin = localStorage.getItem(AKEY); } catch (e) {}
   render(); applyStock();
-  var money = function (n) { return n === null || n === undefined ? '—' : String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ' ₴'; };
+  var money = function (n) { return n === null || n === undefined ? '—' : num(n) + ' ₴'; };
   function loadAdmin() {
     api({ action: 'admin', key: admin }).then(function (r) {
       if (!r || !r.ok) { try { localStorage.removeItem(AKEY); } catch (e) {} admin = null; document.body.classList.remove('admin'); return; }
