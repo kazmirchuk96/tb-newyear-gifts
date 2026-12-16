@@ -29,11 +29,11 @@
   --r: 22px;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; }
+html { -webkit-text-size-adjust: 100%; scrollbar-gutter: stable; scroll-padding-top: 120px; }
 /* поки відкрите вікно, сторінка на фоні не гортається (місце смуги прокрутки лишається, тож нічого не стрибає) */
 html:has(dialog[open]) { overflow: hidden; }
 dialog, dialog .pane, dialog .sheet { overscroll-behavior: contain; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-x: clip; }  /* clip: з hidden закріплені вкладки відчіплялися б, поки відкрите вікно */
 img { display: block; max-width: 100%; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
@@ -79,7 +79,12 @@ h1 span { color: var(--mint); }
 .head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 56px 0 20px; }
 h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-spacing: -.03em; }
 .head p { margin: 0; color: var(--muted); font-size: 15px; text-align: right; }
-.tabs { display: flex; gap: 8px; margin: -4px 0 20px; }
+/* вкладки й вік дитини закріплені вгорі, поки гортаєш каталог; смуга тла — на всю ширину екрана */
+#pick-top { display: block; height: 1px; margin-bottom: -1px; }
+.picker { position: sticky; top: 0; z-index: 40; margin: -16px 0 8px; padding: 12px 0; }
+.picker::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: calc(50% - 50vw); width: 100vw; background: var(--bg); box-shadow: 0 1px 0 transparent; transition: box-shadow .2s; }
+.picker.stuck::before { box-shadow: 0 1px 0 var(--line), 0 10px 24px -18px rgba(24,63,48,.5); }
+.tabs { display: flex; gap: 8px; margin: 0; }
 .tab { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px;
   background: transparent; color: var(--ink); font-size: 15px; font-weight: 600; transition: background .2s, border-color .2s, color .2s; }
 .tab { white-space: nowrap; }
@@ -88,7 +93,7 @@ h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); font-weight: 700; letter-sp
 .tab:hover { border-color: var(--pine); }
 .tab[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
 .tab[aria-pressed="true"] b { background: rgba(255,255,255,.18); }
-.ages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: -4px 0 20px; }
+.ages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 0; }
 .ages[hidden] { display: none; }
 .ages > span { margin-right: 4px; color: var(--muted); font-size: 15px; }
 .ag { height: 36px; padding: 0 14px; border: 0; border-radius: 999px; background: #ebe5d9; color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; transition: background .2s, color .2s; }
@@ -465,6 +470,14 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   .tabs::-webkit-scrollbar { display: none; }
   .tab { flex: none; height: 40px; padding: 0 13px; gap: 6px; font-size: 15px; }
   .tab .tl { display: none; }
+  .picker { margin-bottom: 4px; padding: 8px 0; }
+  /* вік — одним рядком: підпис «Вік:» стоїть у першій кнопці */
+  .ages { flex-wrap: nowrap; gap: 5px; margin: 8px -10px 0 0; padding-right: 10px; overflow-x: auto; scrollbar-width: none; }
+  .ages::-webkit-scrollbar { display: none; }
+  .ages > span { display: none; }
+  .ag { flex: none; height: 36px; padding: 0 11px; }
+  .ag[data-age=""] { text-transform: lowercase; }
+  .ag[data-age=""]::before { content: "Вік: "; display: inline-block; white-space: pre; text-transform: none; }
   .hero-lead { font-size: 19px; margin-top: 14px; }
   .hero-sub { font-size: 15px; margin-top: 8px; }
   .hero-top { padding: 30px 92px 26px 22px; }
@@ -555,6 +568,8 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   <div class="head">
     <h2 id="cat-h">Подарунки для себе</h2>
   </div>
+  <i id="pick-top" aria-hidden="true"></i>
+  <div class="picker" id="picker">
   <div class="tabs" role="group" aria-label="Показати">
     <button class="tab" type="button" data-view="adult" aria-pressed="true">Для себе <b>51</b></button>
     <button class="tab" type="button" data-view="kid" aria-pressed="false">Для дітей <b>51</b></button>
@@ -562,6 +577,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   </div>
   <div class="ages" id="ages" role="group" aria-label="Вік дитини" hidden>
     <span>Вік дитини:</span><button class="ag" type="button" data-age="" aria-pressed="true">Усі</button><button class="ag" type="button" data-age="1" aria-pressed="false" aria-label="До 1 року">До 1 року</button><button class="ag" type="button" data-age="2" aria-pressed="false" aria-label="1–2 роки">1–2</button><button class="ag" type="button" data-age="3" aria-pressed="false" aria-label="3–5 років">3–5</button><button class="ag" type="button" data-age="4" aria-pressed="false" aria-label="6–8 років">6–8</button><button class="ag" type="button" data-age="5" aria-pressed="false" aria-label="Від 9 років">9+</button>
+  </div>
   </div>
   <p class="picked-note" id="picked-note" hidden>Заявку прийнято: <b></b>. Змінити її не можна. Якщо сталася помилка, напиши Іллі Казмірчуку в Mattermost.</p>
   <div class="grid" id="grid" data-view="adult">
@@ -2425,26 +2441,32 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   $$('[data-close]', info).forEach(function (b) { b.addEventListener('click', function () { info.close(); }); });
   info.addEventListener('click', function (ev) { if (ev.target === info) info.close(); });
   info.addEventListener('close', function () { infoId = null; infoItem = null; });
-  tabs.forEach(function (t) { t.addEventListener('click', function () { view = t.dataset.view; showFavs(); render(); }); });
+  /* початок списку одразу під закріпленими вкладками */
+  var pickTop = $('#pick-top'), picker = $('#picker');
+  function listTop() { return pickTop.getBoundingClientRect().top + window.scrollY - 15; }
+  /* інший список або вік посеред каталогу — показуємо його з початку, а не з випадкового місця */
+  function fromStart() { if (window.scrollY > listTop()) window.scrollTo({ top: listTop(), behavior: 'instant' }); }
+  function stuck() { picker.classList.toggle('stuck', picker.getBoundingClientRect().top <= 0); }
+  addEventListener('scroll', stuck, { passive: true }); addEventListener('resize', stuck); stuck();
+  tabs.forEach(function (t) { t.addEventListener('click', function () { view = t.dataset.view; showFavs(); render(); fromStart(); }); });
   /* вік дитини */
   $$('.ag').forEach(function (b) {
     b.addEventListener('click', function () {
       age = b.dataset.age;
       $$('.ag').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-      showFavs();
+      showFavs(); fromStart();
     });
   });
   function toKids() {
     var d = document.getElementById('dlg'); if (d && d.open) d.close();
     view = 'kid'; showFavs(); render();
-    var top = $('.tabs').getBoundingClientRect().top + window.scrollY - 16;
-    window.scrollTo({ top: top, behavior: 'smooth' });
+    window.scrollTo({ top: listTop(), behavior: 'smooth' });
   }
   document.addEventListener('click', function (ev) { if (ev.target.closest('[data-to-kids]')) { ev.preventDefault(); toKids(); } });
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest('[data-to-self]')) return;
     ev.preventDefault(); view = 'adult'; showFavs(); render();
-    window.scrollTo({ top: $('.tabs').getBoundingClientRect().top + window.scrollY - 16, behavior: 'smooth' });
+    window.scrollTo({ top: listTop(), behavior: 'smooth' });
   });
   showFavs();
 
