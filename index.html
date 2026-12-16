@@ -163,7 +163,8 @@ body.has-cart .foot { margin-bottom: 96px; }
 .seg button { height: 42px; border: 0; border-radius: 9px; background: none; font-size: 14px; font-weight: 600; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
 .done ul { list-style: none; margin: 0 auto 12px; padding: 0; max-width: 360px; text-align: left; }
-.done li { padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.done li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.done li img { flex: none; width: 48px; height: 48px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: #fff; object-fit: contain; }
 .done li small { display: block; color: var(--muted); font-size: 13px; }
 .likes { display: flex; align-items: center; gap: 6px; margin: -2px 0 8px; color: var(--muted); font-size: 13px; }
 .likes svg { width: 14px; height: 14px; fill: var(--pine); }
@@ -433,6 +434,12 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
 }
 .done { display: none; text-align: center; }
 .sheet.ok .form { display: none; }
+/* «Готово»: лише підсумок. Панель «Твій вибір» із хрестиками й кнопками не показуємо, бо вибір остаточний */
+@media (min-width: 721px) { #dlg:has(.sheet.ok) { max-width: 520px; } }
+#dlg .sheet.ok { grid-template-columns: 1fr; height: auto; max-height: calc(100vh - 40px); overflow-y: auto; }
+#dlg .sheet.ok .preview { display: none; }
+#dlg .sheet.ok .pane { height: auto; overflow: visible; padding-top: 44px; }
+.sheet.ok .done { width: 100%; }
 .sheet.ok .pane { display: flex; align-items: center; justify-content: center; }
 .sheet.ok .done { display: block; animation: fade .3s; }
 .mark { width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
@@ -534,7 +541,9 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   #dlg .m-head .close { position: static; background: var(--tile); }
   #dlg-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; margin: 0; }
   #dlg > .close { display: none; }
-  #dlg .sheet.ok .m-head b { visibility: hidden; }
+  #dlg .sheet.ok .m-head { justify-content: flex-end; height: 0; padding: 0 12px; background: none; border: 0; overflow: visible; }
+  #dlg .sheet.ok .m-head b { display: none; }
+  #dlg .sheet.ok .m-head .close { flex: none; margin-top: 60px; background: var(--bg); }
   #dlg .items-h { margin: 0 0 8px; }
   #dlg .add-kid { background: var(--tile); border: 1px solid var(--line); }
   .pimg { width: 56px; height: 56px; }
@@ -2114,7 +2123,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       </form>
       <div class="done" role="status">
         <div class="mark"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.5l4.5 4.5L20 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <h2>Готово</h2>
+        <h2 tabindex="-1">Готово</h2>
         <ul class="done-list"></ul>
         <p class="done-to"></p>
         <p class="ord"></p>
@@ -2886,7 +2895,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
           otherRecipient: p.otherRecipient, recipientName: p.recipientName, recipientPhone: p.recipientPhone };
         try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
         $('.done-list', dlg).innerHTML = saved.items.map(function (it) {
-          return '<li>' + esc(byId[it.id].name) + (it.color ? ', ' + esc(it.color.toLowerCase()) : '') + '<small>' + (it.recipient === 'kid' ? 'Для дитини' : 'Для тебе') + '</small></li>';
+          return '<li><img src="' + esc(imgOf(it)) + '" alt=""><span>' + esc(byId[it.id].name) + (it.color ? ', ' + esc(it.color.toLowerCase()) : '') + '<small>' + (it.recipient === 'kid' ? 'Для дитини' : 'Для тебе') + '</small></span></li>';
         }).join('');
         var to = [];
         if (hasItem) to.push('Надішлемо Новою поштою: ' + p.city + ', ' + p.branch + '.');
@@ -2895,7 +2904,9 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         $('.done-to', dlg).textContent = to.join(' ');
         $('.ord', dlg).textContent = 'Номер заявки ' + r.orderNo + '.';
         cart = { self: null, kids: [] }; saveCart(); clearDraft();
+        $('#items').innerHTML = '';
         sheet.classList.add('ok'); sheet.scrollTop = 0;
+        $('.done h2', dlg).focus({ preventScroll: true });
         render();
         if (admin) loadAdmin();
       })
