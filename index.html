@@ -414,6 +414,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
 .spin { display: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255,255,255,.4); border-top-color: #fff; animation: spin .8s linear infinite; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .submit[disabled] .spin { display: block; }
+.fine b { color: var(--pine); font-weight: 700; }
 .fine { margin: 12px 0 0; font-size: 13px; color: var(--muted); text-align: center; }
 .server-err { display: none; margin: 12px 0 0; padding: 10px 14px; border-radius: 12px; background: #fdeceb; color: var(--red-2); font-size: 14px; }
 .server-err.show { display: block; }
@@ -2132,7 +2133,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         <div class="form-bar">
           <p class="server-err" role="alert"></p>
           <button class="submit" type="submit"><i class="spin"></i><span>Підтвердити</span></button>
-          <p class="fine">Після підтвердження змінити подарунки не вийде.</p>
+          <p class="fine" id="form-fine">Після підтвердження змінити подарунки не вийде.</p>
         </div>
       </form>
       <div class="done" role="status">
@@ -2475,6 +2476,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   document.addEventListener('click', function (ev) { if (ev.target.closest('[data-to-kids]')) { ev.preventDefault(); toKids(); } });
   document.addEventListener('click', function (ev) {
     if (!ev.target.closest('[data-to-self]')) return;
+    var d = document.getElementById('dlg'); if (d && d.open) d.close();
     ev.preventDefault(); view = 'adult'; showFavs(); render();
     window.scrollTo({ top: listTop(), behavior: 'smooth' });
   });
@@ -2600,7 +2602,10 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       $('.cb-thumbs', bar).innerHTML = list.slice(0, 4).map(function (it) { return '<img src="' + esc(imgOf(it)) + '" alt="">'; }).join('');
       var ask = !cart.kids.length && view !== 'kid';  /* лише подарунок собі: другий рядок — окрема дія, а не продовження напису */
       $('.cb-text b', bar).textContent = ask ? 'Обрано для тебе' : 'Обрано: ' + n;
+      var askSelf = !cart.self && view !== 'adult';  /* обрано лише дитячі: нагадуємо про подарунок собі */
+      if (askSelf) $('.cb-text b', bar).textContent = 'Обрано для ' + kidsFor(cart.kids.length);
       if (ask) $('.cb-text span', bar).innerHTML = '<button class="cb-kid" type="button" data-to-kids>Додати для дитини</button>';
+      else if (askSelf) $('.cb-text span', bar).innerHTML = '<button class="cb-kid" type="button" data-to-self>Додати для себе</button>';
       else $('.cb-text span', bar).textContent = 'для ' + [cart.self ? 'тебе' : '', cart.kids.length ? kidsFor(cart.kids.length) : ''].filter(Boolean).join(' і ');
     }
     if (infoId) fillInfo();
@@ -2757,6 +2762,9 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       return '<div class="it"><div class="it-img" data-open="' + (it.recipient === 'kid' ? it.k : 'self') + '"><img src="' + esc(imgOf(it)) + '" alt=""></div><div class="it-t"><span class="it-who">' + who + '</span><button class="it-name" type="button" aria-haspopup="dialog" data-open="' + (it.recipient === 'kid' ? it.k : 'self') + '">' + esc(g.name) + '</button>' + (it.color ? '<small>Колір: ' + esc(it.color.toLowerCase()) + '</small>' : '') + '</div>' +
         '<button class="it-x" type="button" aria-label="Прибрати" data-x="' + (it.recipient === 'kid' ? it.k : 'self') + '">×</button>' + kid + '</div>';
     }).join('');
+    /* вибір остаточний, тож про подарунок собі нагадуємо двічі: над списком і біля «Підтвердити» */
+    if (!cart.self) $('#items').insertAdjacentHTML('afterbegin', '<p class="add-kid">Подарунок собі ще не обрано.<button type="button" data-to-self>Обрати собі</button></p>');
+    $('#form-fine').innerHTML = cart.self ? 'Після підтвердження змінити подарунки не вийде.' : '<b>Подарунок собі не обрано.</b> Після підтвердження додати його не вийде.';
     if (!cart.kids.length) $('#items').insertAdjacentHTML('beforeend', '<p class="add-kid">Є діти? Обери подарунок і для них.<button type="button" data-to-kids>Дитячі подарунки</button></p>');
     var hasItem = list.some(function (it) { return !isMoney(it.id); }), hasMoney = list.some(function (it) { return isMoney(it.id); });
     drawBranch();
