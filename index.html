@@ -448,7 +448,6 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
 .done-to dt { color: var(--muted); font-size: 13px; }
 .done-to dd { margin: 0 0 8px; overflow-wrap: anywhere; }
 .done p { max-width: 340px; margin: 0 auto 8px; color: var(--muted); font-size: 15px; }
-.ord { font-size: 13px !important; margin-bottom: 24px !important; }
 .done .again { height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; }
 
 /* ---------- Адаптив ---------- */
@@ -2117,7 +2116,6 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         <h2 tabindex="-1">Готово</h2>
         <ul class="done-list"></ul>
         <dl class="done-to"></dl>
-        <p class="ord"></p>
         <button class="again" type="button" data-close>Закрити</button>
       </div>
     </div>
@@ -2893,9 +2891,9 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     api({ action: 'order', payload: p })
       .then(function (r) {
         if (r && r.stock) setStock(r.stock);
-        if (!r || !r.ok || !r.orderNo) { var x = new Error((r && r.error) || 'Не вдалося зберегти вибір. Спробуй ще раз.'); x.server = true; throw x; }
+        if (!r || !r.ok) { var x = new Error((r && r.error) || 'Не вдалося зберегти вибір. Спробуй ще раз.'); x.server = true; throw x; }
         saved = { items: p.items.map(function (it) { return { id: it.giftId, color: it.color, recipient: it.recipient }; }),
-          orderNo: r.orderNo, fullName: p.fullName, phone: p.phone, city: p.city, branch: p.branch, cityRef: np.city, branchRef: np.branch,
+          fullName: p.fullName, phone: p.phone, city: p.city, branch: p.branch, cityRef: np.city, branchRef: np.branch,
           otherRecipient: p.otherRecipient, recipientName: p.recipientName, recipientPhone: p.recipientPhone };
         try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
         $('.done-list', dlg).innerHTML = saved.items.map(function (it) {
@@ -2908,7 +2906,6 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         }
         if (hasMoney) to.push(['Гроші', payM === 'card' ? 'картка •••• ' + p.payout.card.replace(/\D/g, '').slice(-4) : 'гаманець …' + p.payout.wallet.slice(-6)]);
         $('.done-to', dlg).innerHTML = to.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('');
-        $('.ord', dlg).textContent = 'Номер заявки ' + r.orderNo + '.';
         cart = { self: null, kids: [] }; saveCart(); clearDraft();
         $('#items').innerHTML = '';
         sheet.classList.add('ok'); sheet.scrollTop = 0;
