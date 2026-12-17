@@ -392,8 +392,10 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
 .note-np { display: block; margin-top: 6px; font-size: 13px; line-height: 1.4; color: var(--muted); }
 .note-np[hidden] { display: none; }
 .acw { position: relative; display: block; margin: 0; font-weight: 400; }
-.ac-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; max-height: 264px; overflow-y: auto; margin: 0; padding: 6px;
+.ac-list { position: absolute; left: 0; right: 0; top: calc(100% + 6px); z-index: 20; max-height: 264px; overflow-y: auto; overscroll-behavior: contain; margin: 0; padding: 6px;
   list-style: none; border: 1px solid var(--line); border-radius: 12px; background: #fff; box-shadow: 0 16px 32px -16px rgba(0,0,0,.25); }
+.ac-room { height: 0; }
+.sheet.ok .ac-room { display: none; }
 .ac-list li { padding: 10px 12px; border-radius: 8px; font-size: 15px; line-height: 1.35; cursor: pointer; }
 .ac-list li small { display: block; color: var(--muted); font-size: 13px; }
 .ac-list li.on, .ac-list li:hover { background: var(--bg); }
@@ -539,6 +541,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   #dlg .preview { padding: 6px 14px 14px; }
   /* закріплений верх форми: «Оформлення» і хрестик */
   #dlg .m-head { display: flex; position: sticky; top: 0; z-index: 5; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 12px 12px 16px; background: var(--bg); border-bottom: 1px solid var(--line); }
+  #dlg .sheet.ac-tight .m-head { position: relative; }
   #dlg .m-head b { font-size: 22px; font-weight: 800; letter-spacing: -.01em; }
   #dlg .m-head .close { position: static; background: var(--tile); }
   #dlg-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; padding: 0; margin: 0; }
@@ -2118,6 +2121,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         <dl class="done-to"></dl>
         <button class="again" type="button" data-close>Закрити</button>
       </div>
+      <div class="ac-room" aria-hidden="true"></div>
     </div>
   </div>
 </dialog>
@@ -2606,16 +2610,56 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       .then(function (r) { return r.json(); })
       .then(function (r) { if (!r || !r.success) throw new Error('np'); return r.data; });
   }
+  /* Списку міст і відділень потрібне місце під полем: біля нижнього краю або за клавіатурою телефона його не видно.
+     На телефоні піднімаємо поле під шапку форми, на ширших екранах — лише якщо список не вміщається.
+     Висота списку — до видимого краю екрана. Порожнє місце внизу форми (.ac-room) зникає, щойно прокрутка його не потребує. */
+  var vv = window.visualViewport, room = $('.ac-room', dlg), acOn = null;
+  function acBox() { return getComputedStyle(sheet).overflowY === 'auto' ? sheet : $('.pane', dlg); }
+  function acTop() {
+    var head = $('.m-head', dlg).offsetHeight, top = acBox().getBoundingClientRect().top, y = vv ? vv.offsetTop : 0;
+    /* малий екран із клавіатурою: шапка форми на час вибору не закріплена, інакше для списку лишається один рядок */
+    var tight = head > 0 && acEnd() - Math.max(top + head, y) < 270;
+    sheet.classList.toggle('ac-tight', tight);
+    return Math.max(top + (tight ? 0 : head), y) + 10;
+  }
+  function acEnd() { return Math.min(vv ? vv.offsetTop + vv.height : innerHeight, acBox().getBoundingClientRect().bottom) - 10; }
+  function acFit() {
+    if (!acOn) return;
+    var free = acEnd() - acOn.getBoundingClientRect().bottom - 6;
+    acOn.parentNode.querySelector('.ac-list').style.maxHeight = Math.max(96, Math.min(innerWidth <= 600 ? 420 : 264, free)) + 'px';
+  }
+  function acPlace() {
+    if (!acOn) return;
+    var box = acBox(), small = innerWidth <= 600;
+    var up = acOn.closest('.field').getBoundingClientRect().top - acTop();
+    if (!small) up = Math.min(up, 270 - (acEnd() - acOn.getBoundingClientRect().bottom));
+    if (small ? Math.abs(up) > 2 : up > 0) {
+      var lack = up - (box.scrollHeight - box.clientHeight - box.scrollTop);
+      if (lack > 0) room.style.height = Math.ceil(room.offsetHeight + lack) + 'px';
+      box.scrollTop += up;
+    }
+    acFit();
+  }
+  function acTrim() {
+    if (!acOn) sheet.classList.remove('ac-tight');
+    if (acOn || !room.offsetHeight) return;
+    var box = acBox();
+    room.style.height = Math.max(0, Math.min(room.offsetHeight, box.scrollTop + box.clientHeight - (box.scrollHeight - room.offsetHeight))) + 'px';
+  }
+  if (vv) { vv.addEventListener('resize', acPlace); vv.addEventListener('scroll', acFit); }
+  dlg.addEventListener('scroll', function (ev) { if (ev.target === acBox()) { acFit(); acTrim(); } }, true);
+  dlg.addEventListener('close', function () { acOn = null; acTrim(); room.style.height = ''; });
   function combo(input, search, pick) {
     var list = input.parentNode.querySelector('.ac-list'), items = [], act = -1, timer = 0, seq = 0;
     function close() { list.hidden = true; input.setAttribute('aria-expanded', 'false'); act = -1; }
-    function note(t) { list.innerHTML = '<li class="note">' + esc(t) + '</li>'; list.hidden = false; }
+    function note(t) { list.innerHTML = '<li class="note">' + esc(t) + '</li>'; list.hidden = false; acPlace(); }
     function render() {
       if (!items.length) { note('Нічого не знайдено'); return; }
       list.innerHTML = items.map(function (it, i) {
         return '<li role="option" data-i="' + i + '"' + (i === act ? ' class="on"' : '') + '>' + esc(it.label) + (it.sub ? '<small>' + esc(it.sub) + '</small>' : '') + '</li>';
       }).join('');
-      list.hidden = false; input.setAttribute('aria-expanded', 'true');
+      if (list.hidden) { list.hidden = false; list.scrollTop = 0; }
+      input.setAttribute('aria-expanded', 'true'); acPlace();
     }
     function run() {
       var my = ++seq, res = search(input.value.trim());
@@ -2625,8 +2669,13 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         .catch(function () { if (my !== seq) return; npDown = true; close(); });
     }
     input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 250); });
-    input.addEventListener('focus', function () { if (!npDown) run(); });
-    input.addEventListener('blur', function () { setTimeout(close, 150); });
+    input.addEventListener('focus', function () {
+      if (npDown) return;
+      acOn = input; run(); acPlace();
+      setTimeout(function () { if (acOn === input) acPlace(); }, 400);  /* клавіатура вже виїхала */
+    });
+    input.addEventListener('blur', function () { if (acOn === input) acOn = null; setTimeout(function () { close(); acTrim(); }, 150); });
+    list.addEventListener('click', function (ev) { ev.preventDefault(); });  /* список лежить у <label>: не повертати фокус у поле */
     input.addEventListener('keydown', function (ev) {
       if (list.hidden || !items.length) return;
       if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
