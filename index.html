@@ -2602,9 +2602,17 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     more.classList.toggle('open', on);
     $$('input', more).forEach(function (i) { i.disabled = !on; });
   }
-  /* Нова пошта: міста й відділення з відкритого API (без ключа). Якщо API недоступне — вільне введення. */
+  /* Нова пошта: міста й відділення з відкритого API (без ключа). Запит без відповіді за 7 с або зі збоєм повторюємо двічі.
+     npDown — остання спроба не вдалася: людина бачить про це підказку й може вписати адресу вручну, а наступна літера пробує знову. */
   var NPAPI = 'https://api.novaposhta.ua/v2.0/json/', npDown = false, np = { city: '', branch: '' };
-  function npCall(model, method, props) {
+  function npCall(model, method, props, again) {
+    return Promise.race([npAsk(model, method, props), new Promise(function (ok, no) { setTimeout(function () { no(new Error('timeout')); }, 7000); })])
+      .then(function (d) { npDown = false; return d; }, function (e) {
+        if ((again || 0) >= 2) { npDown = true; throw e; }
+        return new Promise(function (ok) { setTimeout(ok, 500); }).then(function () { return npCall(model, method, props, (again || 0) + 1); });
+      });
+  }
+  function npAsk(model, method, props) {
     return fetch(NPAPI, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ apiKey: '', modelName: model, calledMethod: method, methodProperties: props }) })
       .then(function (r) { return r.json(); })
@@ -2665,16 +2673,20 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       var my = ++seq, res = search(input.value.trim());
       if (!res) { close(); return; }
       if (typeof res === 'string') { note(res); return; }
-      res.then(function (r) { if (my !== seq) return; items = r; act = -1; render(); })
-        .catch(function () { if (my !== seq) return; npDown = true; close(); });
+      items = [];
+      if (list.hidden) note('Шукаємо…');
+      var here = function () { return my === seq && document.activeElement === input; };
+      res.then(function (r) { if (!here()) return; items = r; act = -1; render(); },
+        function () { if (here()) note('Нова пошта не відповідає. Спробуй ще раз або впиши вручну'); });
     }
     input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 250); });
     input.addEventListener('focus', function () {
-      if (npDown) return;
       acOn = input; run(); acPlace();
       setTimeout(function () { if (acOn === input) acPlace(); }, 400);  /* клавіатура вже виїхала */
     });
     input.addEventListener('blur', function () { if (acOn === input) acOn = null; setTimeout(function () { close(); acTrim(); }, 150); });
+    /* список закрився, а курсор лишився в полі: клік відкриває його знову */
+    input.addEventListener('click', function () { if (list.hidden && acOn === input) run(); });
     list.addEventListener('click', function (ev) { ev.preventDefault(); });  /* список лежить у <label>: не повертати фокус у поле */
     input.addEventListener('keydown', function (ev) {
       if (list.hidden || !items.length) return;
@@ -2714,7 +2726,6 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     return !msg;
   }
   combo(form.city, function (q) {
-    if (npDown) return null;
     if (q.length < 2) return 'Введи хоча б 2 літери';
     return npCall('Address', 'searchSettlements', { CityName: q, Limit: '30', Page: '1' }).then(function (d) {
       return ((d[0] && d[0].Addresses) || []).filter(function (a) { return a.Warehouses > 0; }).map(function (a) {
@@ -2763,8 +2774,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     });
   }
   combo(form.branch, function (q) {
-    if (npDown) return null;
-    if (!np.city) return 'Спочатку обери місто зі списку';
+    if (!np.city) return npDown ? 'Впиши номер і адресу вручну' : 'Спочатку обери місто зі списку';
     return findBranches(np.city, q, bigItems().length ? '200' : '50').then(function (d) {
       if (bigItems().length) d = d.filter(fits).slice(0, 50);
       return d.map(function (w) { return { label: w.Description, value: w.Description, ref: w.Ref, wh: w }; });
