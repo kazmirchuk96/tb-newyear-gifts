@@ -444,6 +444,9 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
 .sheet.ok .done { display: block; animation: fade .3s; }
 .mark { width: 56px; height: 56px; margin: 0 auto 20px; border-radius: 50%; background: var(--green); display: grid; place-items: center; }
 .done h2 { padding: 0; }
+.done-to { max-width: 360px; margin: 0 auto 16px; text-align: left; font-size: 15px; }
+.done-to dt { color: var(--muted); font-size: 13px; }
+.done-to dd { margin: 0 0 8px; overflow-wrap: anywhere; }
 .done p { max-width: 340px; margin: 0 auto 8px; color: var(--muted); font-size: 15px; }
 .ord { font-size: 13px !important; margin-bottom: 24px !important; }
 .done .again { height: 48px; padding: 0 22px; border: 0; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 600; }
@@ -2125,7 +2128,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         <div class="mark"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M6 13.5l4.5 4.5L20 8.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
         <h2 tabindex="-1">Готово</h2>
         <ul class="done-list"></ul>
-        <p class="done-to"></p>
+        <dl class="done-to"></dl>
         <p class="ord"></p>
         <button class="again" type="button" data-close>Закрити</button>
       </div>
@@ -2898,10 +2901,12 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
           return '<li><img src="' + esc(imgOf(it)) + '" alt=""><span>' + esc(byId[it.id].name) + (it.color ? ', ' + esc(it.color.toLowerCase()) : '') + '<small>' + (it.recipient === 'kid' ? 'Для дитини' : 'Для тебе') + '</small></span></li>';
         }).join('');
         var to = [];
-        if (hasItem) to.push('Надішлемо Новою поштою: ' + p.city + ', ' + p.branch + '.');
-        if (p.otherRecipient) to.push('Отримувач: ' + p.recipientName + ', ' + p.recipientPhone + '.');
-        if (hasMoney) to.push('Гроші: ' + (payM === 'card' ? 'картка •••• ' + p.payout.card.replace(/\D/g, '').slice(-4) : 'гаманець …' + p.payout.wallet.slice(-6)) + '.');
-        $('.done-to', dlg).textContent = to.join(' ');
+        if (hasItem) {  /* отримувача показуємо завжди: помилку в імені чи телефоні видно одразу */
+          to.push(['Отримувач', (p.otherRecipient ? p.recipientName : p.fullName) + ', ' + (p.otherRecipient ? p.recipientPhone : p.phone).replace(/ /g, '\u00a0')]);
+          to.push(['Нова пошта', p.city + ', ' + p.branch]);
+        }
+        if (hasMoney) to.push(['Гроші', payM === 'card' ? 'картка •••• ' + p.payout.card.replace(/\D/g, '').slice(-4) : 'гаманець …' + p.payout.wallet.slice(-6)]);
+        $('.done-to', dlg).innerHTML = to.map(function (x) { return '<dt>' + x[0] + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('');
         $('.ord', dlg).textContent = 'Номер заявки ' + r.orderNo + '.';
         cart = { self: null, kids: [] }; saveCart(); clearDraft();
         $('#items').innerHTML = '';
