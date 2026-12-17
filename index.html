@@ -2940,6 +2940,8 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     api({ action: 'order', payload: p })
       .then(function (r) {
         if (r && r.stock) setStock(r.stock);
+        /* сервер знає повну назву з monoмаркету, а людина бачила коротку: показуємо ту, що на сайті */
+        if (r && r.error && r.gift && byId[r.gift.id]) r.error = r.error.split('«' + r.gift.title + '»').join('«' + byId[r.gift.id].name.replace(/[«»]/g, '') + '»');
         if (!r || !r.ok) { var x = new Error((r && r.error) || 'Не вдалося зберегти вибір. Спробуй ще раз.'); x.server = true; throw x; }
         saved = { items: p.items.map(function (it) { return { id: it.giftId, color: it.color, recipient: it.recipient }; }),
           fullName: p.fullName, phone: p.phone, city: p.city, branch: p.branch, cityRef: np.city, branchRef: np.branch,
