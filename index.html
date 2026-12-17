@@ -2702,10 +2702,23 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       form.branch.value = ''; np.branch = ''; np.wh = null;
     }
   }
+  /* Нова пошта шукає цифри і в адресах («25» → №19 на вул. Райдужній, 25Б). Якщо ввели номер, першим ставимо відділення
+     саме з ним (окремий запит, щоб воно не випало з обрізаного списку), далі — номери, що так починаються, потім адреси. */
+  function branchNo(q) { var m = /^(?:(?:відділення|поштомат)\s*)?№?\s*(\d{1,6})$/i.exec(q.trim()); return m ? String(+m[1]) : ''; }
+  function findBranches(cityRef, q, limit) {
+    var no = branchNo(q), ask = function (x) { x.CityRef = cityRef; x.Limit = limit; x.Page = '1'; return npCall('AddressGeneral', 'getWarehouses', x); };
+    if (!no || no === '0') return ask({ FindByString: q });
+    return Promise.all([ask({ FindByString: no }), ask({ WarehouseId: no }).catch(function () { return []; })]).then(function (r) {
+      var seen = {}, rank = function (w) { return String(w.Number) === no ? 0 : String(w.Number).indexOf(no) === 0 ? 1 : 2; };
+      return r[1].concat(r[0]).filter(function (w) { var dup = seen[w.Ref]; seen[w.Ref] = 1; return !dup; })
+        .map(function (w, i) { return { w: w, k: rank(w), i: i }; })
+        .sort(function (a, b) { return a.k - b.k || a.i - b.i; }).map(function (x) { return x.w; });
+    });
+  }
   combo(form.branch, function (q) {
     if (npDown) return null;
     if (!np.city) return 'Спочатку обери місто зі списку';
-    return npCall('AddressGeneral', 'getWarehouses', { CityRef: np.city, FindByString: q, Limit: bigItems().length ? '200' : '50', Page: '1' }).then(function (d) {
+    return findBranches(np.city, q, bigItems().length ? '200' : '50').then(function (d) {
       if (bigItems().length) d = d.filter(fits).slice(0, 50);
       return d.map(function (w) { return { label: w.Description, value: w.Description, ref: w.Ref, wh: w }; });
     });
