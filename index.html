@@ -377,6 +377,11 @@ html { touch-action: manipulation; }
 .specs dd { font-weight: 500; }
 .info-bar { position: sticky; bottom: 0; margin-top: auto; padding: 14px 0 24px; background: var(--tile); }
 .info-choose.is-picked { background: var(--mint); color: var(--pine); }
+/* «Оформити» у вікні подарунка: щоб після «Обрати» не шукати панель під вікном. Поки цей подарунок не обрано — другорядна */
+.info-go { display: flex; align-items: center; justify-content: center; width: 100%; height: 50px; margin-top: 8px; border: 1px solid var(--green); border-radius: 10px; background: var(--tile); color: var(--green); font-size: 16px; font-weight: 700; transition: background .2s; }
+.info-go[hidden] { display: none; }
+.info-go.is-main { background: var(--green); color: #fff; }
+@media (hover: hover) { .info-go:hover { background: #e3f1e8; } .info-go.is-main:hover { background: var(--green-2); } }
 .info-choose.is-picked .gift-ico { display: none; } .info-choose.is-picked .ok-ico { display: block; }
 .pane { position: relative; overflow-y: auto; height: 100%; padding: 32px; }
 .close { position: absolute; top: 16px; right: 16px; width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--bg); display: grid; place-items: center; z-index: 2; }
@@ -2076,7 +2081,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       <div class="colors info-colors" hidden></div>
       <h3 class="info-h">Характеристики</h3>
       <dl class="specs"></dl>
-      <div class="info-bar"><div class="pick"><button class="choose info-choose" type="button"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button><button class="more-kid" type="button" hidden aria-label="Додати ще одній дитині" title="Додати ще одній дитині"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ще дитині</span></button></div></div>
+      <div class="info-bar"><div class="pick"><button class="choose info-choose" type="button"><svg class="gift-ico" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="7" width="15" height="4" rx="1"/><path d="M4 11v6.5h12V11M10 7v10.5"/><path d="M10 7C8.5 4 5.5 3.5 5.5 5.3 5.5 6.6 7.5 7 10 7zM10 7c1.5-3 4.5-3.5 4.5-1.7C14.5 6.6 12.5 7 10 7z"/></g></svg><svg class="ok-ico ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Обрати</span></button><button class="more-kid" type="button" hidden aria-label="Додати ще одній дитині" title="Додати ще одній дитині"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Ще дитині</span></button></div><button class="info-go" type="button" hidden>Оформити</button></div>
     </div>
   </div>
 </dialog>
@@ -2413,6 +2418,10 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     btn.classList.toggle('is-back', !!infoItem);
     $('.more-kid', info).hidden = !!infoItem || c.dataset.cat !== 'kid' || $('.more-kid', c).hidden;
     if (infoItem) { btn.disabled = false; btn.classList.remove('is-picked'); $('span', btn).textContent = 'Назад до оформлення'; }
+    var n = (cart.self ? 1 : 0) + cart.kids.length, go = $('.info-go', info);
+    go.hidden = !!infoItem || !n;
+    go.classList.toggle('is-main', c.classList.contains('is-picked'));
+    go.textContent = n > 1 ? 'Оформити: ' + n + (n < 5 ? ' подарунки' : ' подарунків') : 'Оформити';
     showLikes();
   }
   function openInfo(id, item) {
@@ -2441,6 +2450,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     if (infoItem) { infoItem.color = colorOf(infoId).name; saveCart(); drawItems(); }  /* міняємо колір лише цього подарунка, а не всіх таких самих */
     fillInfo();
   });
+  $('.info-go', info).addEventListener('click', function () { info.close(); openOrder(); });
   $('.info-choose', info).addEventListener('click', function () { if (infoItem) { info.close(); return; } toggle(infoId); fillInfo(); });
   $$('[data-close]', info).forEach(function (b) { b.addEventListener('click', function () { info.close(); }); });
   info.addEventListener('click', function (ev) { if (ev.target === info) info.close(); });
