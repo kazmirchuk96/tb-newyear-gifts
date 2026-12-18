@@ -185,7 +185,7 @@ body.has-cart .foot { margin-bottom: 96px; }
 .sw::after { content: ""; width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
 .sw:hover { border-color: #b9b5ac; }
 .sw.on { border: 2px solid var(--pine); }
-.sw.far { display: none; }
+.sw.far, .sw[hidden], .sw-more[hidden], .sws[hidden], .ncol[hidden] { display: none !important; }
 .sw-more { min-width: 26px; height: 26px; padding: 0 2px; border: 0; background: none; color: var(--muted); font: inherit; font-size: 14px; font-weight: 600; }
 .sw-more:hover { color: var(--green); text-decoration: underline; text-underline-offset: 3px; }
 .fav { position: absolute; top: 20px; right: 20px; z-index: 4; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--line);
@@ -2209,17 +2209,34 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   function noColor(id, name) { return !!stock && !!name && (stock.colors[id] || []).indexOf(name) >= 0; }
   function isShown(id) { return !!cardById[id] && !cardById[id].hidden; }
 
+  /* Кольори, яких немає в наявності, не показуємо зовсім (рішення Іллі 2026-12-18; раніше були перекреслені).
+     На картці до 5 місць: якщо наявних більше — 4 кружечки (обраний серед них) і «+N». */
+  function plural(n) { return n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'кольори' : 'кольорів'; }
+  function layoutSw(c) {
+    var id = +c.dataset.id, g = byId[id];
+    if (g.colors.length < 2) return;
+    var k = +(c.dataset.color || 0), av = [];
+    g.colors.forEach(function (x, i) { if (!noColor(id, x.name)) av.push(i); });
+    var show = av;
+    if (av.length > 5) { show = av.slice(0, 4); if (show.indexOf(k) < 0 && av.indexOf(k) >= 0) show[3] = k; }
+    $$('.sw', c).forEach(function (b) {
+      var i = +b.dataset.k;
+      b.hidden = show.indexOf(i) < 0; b.classList.remove('far', 'off'); b.disabled = false; b.classList.toggle('on', i === k);
+      b.title = g.colors[i].name; b.setAttribute('aria-label', g.colors[i].name);
+    });
+    var more = $('.sw-more', c);
+    if (more) { more.hidden = av.length <= 5; more.textContent = '+' + (av.length - 4); more.setAttribute('aria-label', 'Усі кольори: ще ' + (av.length - 4)); }
+    $('.sws', c).hidden = av.length < 2;
+    var nc = $('.ncol', c);
+    if (nc) { nc.hidden = av.length < 2; nc.textContent = av.length + ' ' + plural(av.length); }
+  }
   /* кольори: кружечки міняють фото на картці */
   function colorOf(id) { var g = byId[id], c = cardById[id]; return g.colors.length ? g.colors[+(c.dataset.color || 0)] : null; }
   function setColor(id, k, quiet) {
     var c = cardById[id], g = byId[id];
     if (!g.colors[k] || (noColor(id, g.colors[k].name) && !isOut(id))) return;
     c.dataset.color = k;
-    $$('.sw', c).forEach(function (b) {
-      var i = +b.dataset.k; b.classList.toggle('on', i === k);
-      /* обраний у вікні колір, якого не видно на картці, стає на місце четвертого */
-      if (g.colors.length > 5) b.classList.toggle('far', k > 3 ? i > 2 && i !== k : i > 3);
-    });
+    layoutSw(c);  /* обраний у вікні колір, якого не видно на картці, стає на місце четвертого */
     $('.cname b', c).textContent = g.colors[k].name;
     var s = $('.slides', c);
     wake(c);
@@ -2365,8 +2382,28 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       .catch(function () {})
       .then(function () { favBusy[id] = false; if (!!favState[id] !== on) pushFav(id); });
   }
+  /* Порядок карток (рішення Іллі 2026-12-18): спершу подарунки, які зберігали в «Збережені», — за кількістю сердечок,
+     далі решта в початковому порядку (дорослі — за відгуками на monoмаркеті, дитячі — за віком). Гроші завжди перші.
+     Лише під час завантаження (з кешу, потім з відповіді сервера, якщо людина ще не догортала до каталогу) — не під пальцем. */
+  var NKEY = 'tb-gifts-counts', base = {};
+  cards.forEach(function (c, i) { base[c.dataset.id] = i; });
+  function sortCards(n) {
+    var grid = $('#grid'), list = cards.slice().sort(function (a, b) {
+      var ma = a.classList.contains('is-money') ? 1 : 0, mb = b.classList.contains('is-money') ? 1 : 0;
+      return mb - ma || (+n[b.dataset.id] || 0) - (+n[a.dataset.id] || 0) || base[a.dataset.id] - base[b.dataset.id];
+    });
+    var now = $$('.card', grid);
+    if (list.every(function (c, i) { return now[i] === c; })) return;
+    list.forEach(function (c) { grid.appendChild(c); });
+    dispatchEvent(new Event('resize'));  /* описи в рядах вирівнюються наново */
+  }
+  try { var nc = JSON.parse(localStorage.getItem(NKEY) || 'null'); if (nc && typeof nc === 'object') sortCards(nc); } catch (e) {}
   api({ action: 'favs' }).then(function (r) {
-    if (r && r.counts) { counts = r.counts; showLikes(); }
+    if (r && r.counts) {
+      counts = r.counts; showLikes();
+      try { localStorage.setItem(NKEY, JSON.stringify(r.counts)); } catch (e) {}
+      if ($('#grid').getBoundingClientRect().top > innerHeight * .6) sortCards(r.counts);
+    }
     if (r && r.stock) setStock(r.stock);
   }).catch(function () {});
 
@@ -2414,11 +2451,11 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     $('.info-desc', info).textContent = g.desc;
     var box = $('.info-colors', info);
     if (g.colors.length > 1) {
-      var k = +(c.dataset.color || 0);
-      box.innerHTML = '<span class="cname">Колір: <b>' + esc(g.colors[k].name) + '</b></span><div class="sws">' + g.colors.map(function (x, i) {
-        var no = noColor(g.id, x.name) ? ', немає в наявності' : '';
-        return '<button class="sw' + (i === k ? ' on' : '') + (no ? ' off' : '') + '" type="button" data-k="' + i + '" style="--c:' + x.hex + '" aria-label="' + esc(x.name) + no + '" title="' + esc(x.name) + no + '"' + (no ? ' disabled' : '') + '></button>';
-      }).join('') + '</div>';
+      var k = +(c.dataset.color || 0), av = g.colors.filter(function (x) { return !noColor(g.id, x.name); });
+      box.innerHTML = '<span class="cname">Колір: <b>' + esc(g.colors[k].name) + '</b></span>' + (av.length < 2 ? '' : '<div class="sws">' + g.colors.map(function (x, i) {
+        if (noColor(g.id, x.name)) return '';
+        return '<button class="sw' + (i === k ? ' on' : '') + '" type="button" data-k="' + i + '" style="--c:' + x.hex + '" aria-label="' + esc(x.name) + '" title="' + esc(x.name) + '"></button>';
+      }).join('') + '</div>');
       box.hidden = false;
     } else { box.innerHTML = ''; box.hidden = true; }
     $('.specs', info).innerHTML = g.specs.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('');
@@ -2570,14 +2607,11 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     cards.forEach(function (c) {
       var id = +c.dataset.id, g = byId[id], out = isOut(id);
       c.hidden = (out || stock.on.indexOf(id) < 0) && !mine[id];
-      $$('.sw', c).forEach(function (b) {
-        var n = g.colors[+b.dataset.k].name, no = noColor(id, n) ? ', немає в наявності' : '';
-        b.classList.toggle('off', !!no); b.disabled = !!no; b.title = n + no; b.setAttribute('aria-label', n + no);
-      });
       if (!out && g.colors.length && noColor(id, colorOf(id).name)) {
         var free = -1; g.colors.forEach(function (x, i) { if (free < 0 && !noColor(id, x.name)) free = i; });
         if (free >= 0) setColor(id, free, true);
       }
+      layoutSw(c);
     });
     ['adult', 'kid'].forEach(function (v) {
       $('.tab[data-view="' + v + '"] b').textContent = cards.filter(function (c) { return c.dataset.cat === v && !c.hidden && !isOut(+c.dataset.id); }).length;
@@ -2700,14 +2734,15 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   var acSettle = 0;
   function acLater() { kbFit(); acFit(); clearTimeout(acSettle); acSettle = setTimeout(function () { acPlace(true); }, 300); }
   /* iPhone: клавіатура не зменшує сторінку, а накриває її й зсуває видиму частину вгору — верх форми з «Оформлення» ховався.
-     Поки клавіатура відкрита, форма займає рівно видиму частину екрана. */
+     Поки клавіатура відкрита, верх форми — біля верхнього краю видимої частини екрана. */
   function kbFit() {
     var on = vv && dlg.open && innerWidth <= 600 && innerHeight - vv.height > 120;
     dlg.style.top = on ? vv.offsetTop + 'px' : '';
     dlg.style.bottom = on ? 'auto' : '';
     dlg.style.margin = on ? '0' : '';
     dlg.style.maxHeight = on ? 'none' : '';
-    dlg.style.height = sheet.style.height = on ? vv.height + 'px' : '';
+    /* донизу екрана, за клавіатуру: якщо обрізати по її краю, поки вона виїжджає, під формою на мить видно каталог (відео Іллі) */
+    dlg.style.height = sheet.style.height = on ? Math.max(vv.height, innerHeight - vv.offsetTop) + 'px' : '';
   }
   if (vv) { vv.addEventListener('resize', acLater); vv.addEventListener('scroll', function () { kbFit(); acFit(); }); }
   dlg.addEventListener('close', kbFit);
@@ -2942,6 +2977,10 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     $$('.field', dlg).forEach(function (f) { f.classList.remove('bad'); });
     dlg.showModal();
     $('.pane', dlg).scrollTop = 0; sheet.scrollTop = 0;
+    /* наявність перевіряємо вже зараз, поки людина заповнює форму: сервер запамʼятає відповідь, і «Надсилаємо» не чекатиме monoмаркет */
+    var goods = cartItems().filter(function (it) { return !isMoney(it.id); });
+    if (goods.length) api({ action: 'check', payload: { items: goods.map(function (it) { return { giftId: it.id, color: it.color || '' }; }) } })
+      .then(function (r) { if (r && r.stock) setStock(r.stock); }).catch(function () {});
   }
   $('.cb-go').addEventListener('click', openOrder);
   $$('[data-close]', dlg).forEach(function (b) { b.addEventListener('click', function () { dlg.close(); }); });
