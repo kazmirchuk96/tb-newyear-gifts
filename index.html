@@ -2126,7 +2126,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         <p class="server-err" role="alert"></p>
         <div class="form-bar">
           <button class="submit" type="submit"><i class="spin"></i><span>Підтвердити</span></button>
-          <p class="fine" id="form-fine">Змінити подарунок потім можна лише через Іллю Казмірчука.</p>
+          <p class="fine" id="form-fine" hidden></p>
         </div>
       </form>
       <div class="done" role="status">
@@ -2832,7 +2832,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     }).join('');
     /* про подарунок собі нагадуємо двічі: над списком і біля «Підтвердити» */
     if (!cart.self) $('#items').insertAdjacentHTML('afterbegin', '<p class="add-kid">Подарунок собі ще не обрано.<button type="button" data-to-self>Обрати собі</button></p>');
-    $('#form-fine').innerHTML = cart.self ? 'Змінити подарунок потім можна лише через Іллю Казмірчука.' : '<b>Подарунок собі не обрано.</b> Перевір, чи так і має бути.';
+    var fine = $('#form-fine'); fine.hidden = !!cart.self; fine.innerHTML = cart.self ? '' : '<b>Подарунок собі не обрано.</b> Перевір, чи так і має бути.';
     if (!cart.kids.length) $('#items').insertAdjacentHTML('beforeend', '<p class="add-kid">Є діти? Обери подарунок і для них.<button type="button" data-to-kids>Дитячі подарунки</button></p>');
     var hasItem = list.some(function (it) { return !isMoney(it.id); }), hasMoney = list.some(function (it) { return isMoney(it.id); });
     drawBranch();
