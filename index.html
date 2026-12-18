@@ -280,12 +280,19 @@ body.has-cart .foot { margin-bottom: 96px; }
 .cb-kid { padding: 0; border: 0; background: none; color: var(--mint); font: inherit; font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .add-kid { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 4px 0 0; padding: 12px 14px; border-radius: 14px; background: #e3f1e8; color: var(--pine); font-size: 14px; }
 .add-kid button { flex: none; padding: 8px 12px; border: 0; border-radius: 10px; background: var(--pine); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.add-kid.warn { background: #f7e6e1; color: #7a2e22; }
 .picked-note { margin: 0 0 20px; padding: 14px 18px; border-radius: 14px; background: #e3f1e8; color: var(--pine); font-size: 15px; }
 .picked-note p { margin: 0; }
 .pn-list { margin: 4px 0 6px; padding: 0 0 0 18px; }
 .pn-list li { margin: 2px 0; }
 .pn-list .pn-n { list-style: none; margin: 8px 0 0 -18px; font-weight: 600; }
 .pn-list .pn-n:first-child { margin-top: 2px; }
+.pn-more { display: none; margin: 0 0 0 8px; padding: 0; border: 0; background: none; color: var(--green); font: inherit; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+@media (max-width: 600px) {  /* кілька заявок не займають увесь перший екран: список — за кнопкою */
+  .picked-note.many .pn-more { display: inline; }
+  .picked-note.many:not(.open) .pn-list { display: none; }
+  .picked-note.many:not(.open) .pn-fine { margin-top: 4px; }
+}
 .pn-list b { font-weight: 700; }
 .pn-list span, .pn-fine { color: #4f6b5e; }
 .pn-fine { font-size: 14px; }
@@ -624,7 +631,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     <span>Вік дитини:</span><button class="ag" type="button" data-age="" aria-pressed="true">Усі</button><button class="ag" type="button" data-age="1" aria-pressed="false" aria-label="До 1 року">До 1 року</button><button class="ag" type="button" data-age="2" aria-pressed="false" aria-label="1–2 роки">1–2</button><button class="ag" type="button" data-age="3" aria-pressed="false" aria-label="3–5 років">3–5</button><button class="ag" type="button" data-age="4" aria-pressed="false" aria-label="6–8 років">6–8</button><button class="ag" type="button" data-age="5" aria-pressed="false" aria-label="Від 9 років">9+</button>
   </div>
   </div>
-  <div class="picked-note" id="picked-note" hidden><p class="pn-head">Заявку прийнято:</p><ul class="pn-list"></ul><p class="pn-fine">Хочеш змінити вибір — напиши Іллі Казмірчуку в Mattermost і оформи нову заявку.</p></div>
+  <div class="picked-note" id="picked-note" hidden><p><span class="pn-head">Заявку прийнято:</span><button class="pn-more" type="button" aria-expanded="false">Показати</button></p><ul class="pn-list"></ul><p class="pn-fine">Хочеш змінити вибір — напиши Іллі Казмірчуку в Mattermost і оформи нову заявку.</p></div>
   <div class="grid" id="grid" data-view="adult">
     <article class="card is-money" data-id="200" data-cat="adult">
       <div class="media"><div class="slides"><div class="slide"><img src="img/money.svg" alt="2500 грн" loading="eager" decoding="async"></div></div><span class="deco deco-bottom" aria-hidden="true"><svg viewBox="0 0 80 100"><path d="M40 14l13 20h-6l11 17h-7l12 19H17l12-19h-7l11-17h-6z" fill="#2c6b4c"/><rect x="36" y="70" width="8" height="12" rx="1.5" fill="#8a5a3b"/><path d="M40 4l2.6 5.3 5.8.8-4.2 4.1 1 5.8L40 17.3 34.8 20l1-5.8-4.2-4.1 5.8-.8z" fill="#e6dccb"/><circle cx="34" cy="40" r="2.6" fill="#c8202a"/><circle cx="46" cy="52" r="2.6" fill="#e6dccb"/><circle cx="31" cy="63" r="2.6" fill="#e6dccb"/><circle cx="51" cy="64" r="2.6" fill="#c8202a"/><rect x="14" y="80" width="52" height="3" rx="1.5" fill="#e6dfd2"/></svg></span><button class="fav" type="button" aria-pressed="false" aria-label="Зберегти"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.6l-1.3-1.2C5.6 14.8 2.5 12 2.5 8.6 2.5 5.8 4.7 3.6 7.5 3.6c1.6 0 3.2.8 4.5 2.1 1.3-1.3 2.9-2.1 4.5-2.1 2.8 0 5 2.2 5 5 0 3.4-3.1 6.2-8.2 10.8L12 20.6z"/></svg></button></div>
@@ -2567,9 +2574,16 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   if (saved.id && !saved.items) saved.items = [{ id: +saved.id, color: saved.color || '', recipient: 'self' }];
   function isDone() { return !!(saved.items && saved.items.length); }
   /* «Для тебе», «Для дитини» або, якщо дітей кілька, «Для дитини 1», «Для дитини 2» — як у формі */
-  function whoLabels(items) {
-    var kids = items.filter(function (it) { return it.recipient === 'kid'; }).length, k = 0;
-    return items.map(function (it) { return it.recipient === 'kid' ? 'Для дитини' + (kids > 1 ? ' ' + (++k) : '') : 'Для тебе'; });
+  /* Попередні заявки цього браузера (2026-12-18): подарунок собі вже оформлено — не нагадуємо «обрати собі», а попереджаємо
+     про другий; діти нумеруються далі («Дитина 3»), щоб у таблиці було видно, що це не дубль «Дитини 1». */
+  function prevSelf() { return saved.items.some(function (it) { return it.recipient === 'self'; }); }
+  function prevKids() { return saved.items.filter(function (it) { return it.recipient === 'kid'; }).length; }
+  function kidLabel(n, total) { return 'Для дитини' + (total > 1 ? ' ' + n : ''); }
+  function whoLabels(items, from, total) {
+    from = from || 0;
+    var kids = items.filter(function (it) { return it.recipient === 'kid'; }).length, k = from;
+    total = total || from + kids;
+    return items.map(function (it) { return it.recipient === 'kid' ? kidLabel(++k, total) : 'Для тебе'; });
   }
   function saveCart() { try { localStorage.setItem(CKEY, JSON.stringify(cart)); } catch (e) {} }
   function asFor(c) { return c.dataset.cat === 'kid' ? 'kid' : 'self'; }
@@ -2586,7 +2600,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     var prevSelf = cart.self ? cart.self.id : 0;
     if (as === 'self') {
       if (cart.self && cart.self.id === id) cart.self = null;
-      else { if (cart.self) toast('Подарунок для себе замінено: ' + byId[id].name); cart.self = { id: id, color: color }; }
+      else { if (cart.self) barSay('Замінено: ' + byId[id].name); cart.self = { id: id, color: color }; }
     } else {
       /* «Обрано» знімає вибір, як у дорослих; ще одній дитині (двійнята, по 1000 грн двом дітям) — окрема кнопка «Ще дитині» */
       var same = cart.kids.filter(function (k) { return k.id === id; });
@@ -2639,6 +2653,13 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     }
     showFavs(); render();
   }
+  /* коротке повідомлення в нижній панелі замість плашки, що на мить закривала кнопки карток */
+  var barMsg = '', barT = 0;
+  function barSay(t) { barMsg = t; clearTimeout(barT); barT = setTimeout(function () { barMsg = ''; render(); }, 3500); }
+  $('#picked-note .pn-more').addEventListener('click', function () {
+    var open = $('#picked-note').classList.toggle('open');
+    this.setAttribute('aria-expanded', open ? 'true' : 'false'); this.textContent = open ? 'Сховати' : 'Показати';
+  });
   function kidsFor(n) { return n === 1 ? 'дитини' : n + ' дітей'; }
   function render() {
     var done = isDone();
@@ -2655,9 +2676,12 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     note.hidden = !done;
     if (done) {  /* усі заявки цього браузера: повторні дозволені */
       var many = saved.orders.length > 1;
+      note.classList.toggle('many', many);
       $('.pn-head', note).textContent = many ? 'Прийнято заявок: ' + saved.orders.length : 'Заявку прийнято:';
+      var kidsAll = prevKids(), kidsBefore = 0;
       $('.pn-list', note).innerHTML = saved.orders.map(function (o, k) {
-        var labels = whoLabels(o);
+        var labels = whoLabels(o, kidsBefore, kidsAll);
+        kidsBefore += o.filter(function (it) { return it.recipient === 'kid'; }).length;
         return (many ? '<li class="pn-n">Заявка ' + (k + 1) + '</li>' : '') + o.map(function (it, i) {
           return '<li><b>' + esc(byId[it.id].name) + (it.color ? ', ' + esc(it.color.toLowerCase()) : '') + '</b> <span>' + labels[i].toLowerCase() + '</span></li>';
         }).join('');
@@ -2672,11 +2696,12 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
       $('.cb-thumbs', bar).innerHTML = list.slice(0, 4).map(function (it) { return '<img src="' + esc(imgOf(it)) + '" alt="">'; }).join('');
       var ask = !cart.kids.length && view !== 'kid';  /* лише подарунок собі: другий рядок — окрема дія, а не продовження напису */
       $('.cb-text b', bar).textContent = ask ? 'Обрано для тебе' : 'Обрано: ' + n;
-      var askSelf = !cart.self && view !== 'adult';  /* обрано лише дитячі: нагадуємо про подарунок собі */
+      var askSelf = !cart.self && view !== 'adult' && !prevSelf();  /* обрано лише дитячі: нагадуємо про подарунок собі, якщо його ще не оформлено */
       if (askSelf) $('.cb-text b', bar).textContent = 'Обрано для ' + kidsFor(cart.kids.length);
       if (ask) $('.cb-text span', bar).innerHTML = '<button class="cb-kid" type="button" data-to-kids>Додати для дитини</button>';
       else if (askSelf) $('.cb-text span', bar).innerHTML = '<button class="cb-kid" type="button" data-to-self>Додати для себе</button>';
       else $('.cb-text span', bar).textContent = 'для ' + [cart.self ? 'тебе' : '', cart.kids.length ? kidsFor(cart.kids.length) : ''].filter(Boolean).join(' і ');
+      if (barMsg) $('.cb-text span', bar).textContent = barMsg;
     }
     if (infoId) fillInfo();
   }
@@ -2823,8 +2848,8 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     card: function (v) { var d = v.replace(/\D/g, ''); return d.length === 16 && luhn(d) ? '' : (d.length === 16 ? 'Такого номера картки не існує. Перевір цифри' : 'Номер картки має 16 цифр'); },
     wallet: function (v) {
       var a = v.replace(/\s/g, '');
+      if (!a) return 'Встав адресу гаманця USDT (TRC20)';
       return /^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a) ? '' : 'Адреса TRC20 починається з T і має 34 символи';
-      return a.length >= 20 ? '' : 'Встав адресу гаманця повністю';
     },
     kidName: function (v) { return v.trim().length >= 2 ? '' : 'Вкажи імʼя'; },
     kidAge: function (v) { return /^\d{1,2}$/.test(v.trim()) && +v < 19 ? '' : 'Вкажи вік'; },
@@ -2944,14 +2969,17 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     var list = cartItems();
     if (!list.length) { dlg.close(); return; }
     $('#items').innerHTML = list.map(function (it) {
-      var g = byId[it.id], who = it.recipient === 'kid' ? (cart.kids.length > 1 ? 'Для дитини ' + (it.k + 1) : 'Для дитини') : 'Для тебе';
+      var g = byId[it.id], who = it.recipient === 'kid' ? kidLabel(prevKids() + it.k + 1, prevKids() + cart.kids.length) : 'Для тебе';
       var kid = '';  /* імʼя й вік дітей не питаємо (рішення Іллі) */
       return '<div class="it"><div class="it-img" data-open="' + (it.recipient === 'kid' ? it.k : 'self') + '"><img src="' + esc(imgOf(it)) + '" alt=""></div><div class="it-t"><span class="it-who">' + who + '</span><button class="it-name" type="button" aria-haspopup="dialog" data-open="' + (it.recipient === 'kid' ? it.k : 'self') + '">' + esc(g.name) + '</button>' + (it.color ? '<small>Колір: ' + esc(it.color.toLowerCase()) + '</small>' : '') + '</div>' +
         '<button class="it-x" type="button" aria-label="Прибрати" data-x="' + (it.recipient === 'kid' ? it.k : 'self') + '">×</button>' + kid + '</div>';
     }).join('');
     /* про подарунок собі нагадуємо двічі: над списком і біля «Підтвердити» */
-    if (!cart.self) $('#items').insertAdjacentHTML('afterbegin', '<p class="add-kid">Подарунок собі ще не обрано.<button type="button" data-to-self>Обрати собі</button></p>');
-    var fine = $('#form-fine'); fine.hidden = !!cart.self; fine.innerHTML = cart.self ? '' : '<b>Подарунок собі не обрано.</b> Перевір, чи так і має бути.';
+    var was = prevSelf(), fine = $('#form-fine');
+    if (!cart.self && !was) $('#items').insertAdjacentHTML('afterbegin', '<p class="add-kid">Подарунок собі ще не обрано.<button type="button" data-to-self>Обрати собі</button></p>');
+    if (cart.self && was) $('#items').insertAdjacentHTML('afterbegin', '<p class="add-kid warn">Подарунок собі вже є в попередній заявці. Якщо це заміна, напиши Іллі Казмірчуку, щоб він скасував попередній.</p>');
+    fine.hidden = was ? !cart.self : !!cart.self;
+    fine.innerHTML = was ? (cart.self ? '<b>Це другий подарунок собі.</b> Перший уже в попередній заявці.' : '') : (cart.self ? '' : '<b>Подарунок собі не обрано.</b> Перевір, чи так і має бути.');
     if (!cart.kids.length) $('#items').insertAdjacentHTML('beforeend', '<p class="add-kid">Є діти? Обери подарунок і для них.<button type="button" data-to-kids>Дитячі подарунки</button></p>');
     var hasItem = list.some(function (it) { return !isMoney(it.id); }), hasMoney = list.some(function (it) { return isMoney(it.id); });
     drawBranch();
@@ -3078,7 +3106,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     }
     var list = cartItems();
     var hasItem = list.some(function (it) { return !isMoney(it.id); }), hasMoney = list.some(function (it) { return isMoney(it.id); });
-    var p = { items: list.map(function (it) { return { giftId: it.id, color: it.color || '', recipient: it.recipient }; }),
+    var p = { kidFrom: prevKids(), items: list.map(function (it) { return { giftId: it.id, color: it.color || '', recipient: it.recipient }; }),
       fullName: form.fullName.value.trim(), phone: hasItem ? form.phone.value : '',
       city: hasItem ? form.city.value.trim() : '', branch: hasItem ? form.branch.value.trim() : '',
       cityRef: hasItem ? np.city : '', branchRef: hasItem ? np.branch : '',
@@ -3096,7 +3124,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
         var mine = p.items.map(function (it) { return { id: it.giftId, color: it.color, recipient: it.recipient }; });
         saved.orders = saved.orders.concat([mine]).slice(-10); saved.items = [].concat.apply([], saved.orders);
         try { localStorage.setItem(KEY, JSON.stringify({ orders: saved.orders })); } catch (e) {}
-        var labels = whoLabels(mine);
+        var labels = whoLabels(mine, p.kidFrom);
         $('.done-list', dlg).innerHTML = mine.map(function (it, i) {
           return '<li><img src="' + esc(imgOf(it)) + '" alt=""><span>' + esc(byId[it.id].name) + (it.color ? ', ' + esc(it.color.toLowerCase()) : '') + '<small>' + labels[i] + '</small></span></li>';
         }).join('');
