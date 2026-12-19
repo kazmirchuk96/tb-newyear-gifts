@@ -2369,7 +2369,7 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
     return n10 === 1 && n100 !== 11 ? 'людина' : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? 'людини' : 'людей';
   }
   function times(n) { var n10 = n % 10, n100 = n % 100; return n10 === 1 && n100 !== 11 ? 'раз' : n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14) ? 'рази' : 'разів'; }
-  function likesHtml(id) { var n = counts[id] || 0; return n >= 3 ? HEART + 'Зберегли ' + n + ' ' + times(n) : ''; }
+  function likesHtml(id) { var n = counts[id] || 0; return n >= 1 ? HEART + 'Зберегли ' + n + ' ' + times(n) : ''; }
   function showLikes() {
     cards.forEach(function (c) { var el = $('.likes', c), h = likesHtml(c.dataset.id); el.hidden = !h; el.innerHTML = h; });
     if (infoId) { var el = $('.likes', info), h = likesHtml(infoId); el.hidden = !h; el.innerHTML = h; }
