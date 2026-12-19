@@ -2407,7 +2407,9 @@ legend { padding: 0; margin: 10px 0 12px; font-size: 17px; font-weight: 700; col
   function sortCards(n) {
     var grid = $('#grid'), list = cards.slice().sort(function (a, b) {
       var ma = a.classList.contains('is-money') ? 1 : 0, mb = b.classList.contains('is-money') ? 1 : 0;
-      return mb - ma || (+n[b.dataset.id] || 0) - (+n[a.dataset.id] || 0) || base[a.dataset.id] - base[b.dataset.id];
+      /* дитячі — лише за віком (рішення Іллі 2026-12-19): сердечка там не піднімають картки */
+      var fa = a.dataset.cat === 'kid' ? 0 : +n[a.dataset.id] || 0, fb = b.dataset.cat === 'kid' ? 0 : +n[b.dataset.id] || 0;
+      return mb - ma || fb - fa || base[a.dataset.id] - base[b.dataset.id];
     });
     var now = $$('.card', grid);
     if (list.every(function (c, i) { return now[i] === c; })) return;
